@@ -20,6 +20,7 @@
     + [SMP2020-EWECT](https://github.com/Tencent/TencentPretrain/wiki/SMP2020-EWECT)
     + [SMP2019-ECISA](https://github.com/Tencent/TencentPretrain/wiki/SMP2019-ECISA)
     + [CCF-BDCI2021-Corrupted_Short_Message_Reconstruction](https://github.com/Tencent/TencentPretrain/wiki/CCF-BDCI2021-Corrupted_Short_Message_Reconstruction)
+    + [GLUE](https://github.com/Tencent/TencentPretrain/wiki/GLUE)
   - [Citation](https://github.com/Tencent/TencentPretrain/wiki/Citation)
 + [主页](https://github.com/Tencent/TencentPretrain/wiki/主页)
   - [项目特色](https://github.com/Tencent/TencentPretrain/wiki/项目特色)
