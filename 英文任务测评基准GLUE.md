@@ -33,8 +33,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.b
 
 python3 inference/run_classifier_infer.py --load_model_path models/cola_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/CoLA/test_nolabel.tsv \
                                           --prediction_path datasets/CoLA/prediction.tsv \
@@ -62,8 +62,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/sst-2_classif
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/SST-2/train.tsv \
                                    --dev_path datasets/SST-2/dev.tsv \
@@ -72,8 +72,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.b
 
 python3 inference/run_classifier_infer.py --load_model_path models/sst-2_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/SST-2/test_nolabel.tsv \
                                           --prediction_path datasets/SST-2/prediction.tsv \
@@ -101,8 +101,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/qqp_classifie
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/QQP/train.tsv \
                                    --dev_path datasets/QQP/dev.tsv \
@@ -111,8 +111,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.b
 
 python3 inference/run_classifier_infer.py --load_model_path models/qqp_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/QQP/test_nolabel.tsv \
                                           --prediction_path datasets/QQP/prediction.tsv \
@@ -140,8 +140,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/qnli_classifi
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/QNLI/train.tsv \
                                    --dev_path datasets/QNLI/dev.tsv \
@@ -150,8 +150,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.b
 
 python3 inference/run_classifier_infer.py --load_model_path models/qnli_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/QNLI/test_nolabel.tsv \
                                           --prediction_path datasets/QNLI/prediction.tsv \
@@ -179,8 +179,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/wnli_classifi
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/WNLI/train.tsv \
                                    --dev_path datasets/WNLI/dev.tsv \
@@ -189,8 +189,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.b
 
 python3 inference/run_classifier_infer.py --load_model_path models/wnli_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/WNLI/test_nolabel.tsv \
                                           --prediction_path datasets/WNLI/prediction.tsv \
@@ -235,8 +235,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/mnli-mm_class
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/MNLI/train.tsv \
                                    --dev_path datasets/MNLI/dev_m.tsv \
@@ -245,8 +245,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.b
 
 python3 inference/run_classifier_infer.py --load_model_path models/mnli-m_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/MNLI/test_nolabel_m.tsv \
                                           --prediction_path datasets/MNLI/prediction_m.tsv \
@@ -254,8 +254,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/mnli-m_classi
 
 python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/MNLI/train.tsv \
                                    --dev_path datasets/MNLI/dev_mm.tsv \
@@ -264,8 +264,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.b
 
 python3 inference/run_classifier_infer.py --load_model_path models/mnli-mm_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/MNLI/test_nolabel_mm.tsv \
                                           --prediction_path datasets/MNLI/prediction_mm.tsv \
@@ -303,8 +303,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/mrpc_classifi
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/mnli-m_classifier_del_model.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/MRPC/train.tsv \
                                    --dev_path datasets/MRPC/dev.tsv \
@@ -313,8 +313,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/mnli-m_classif
 
 python3 inference/run_classifier_infer.py --load_model_path models/mrpc_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/MRPC/test_nolabel.tsv \
                                           --prediction_path datasets/MRPC/prediction.tsv \
@@ -342,8 +342,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/rte_classifie
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/mnli-m_classifier_del_model.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/RTE/train.tsv \
                                    --dev_path datasets/RTE/dev.tsv \
@@ -352,8 +352,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/mnli-m_classif
 
 python3 inference/run_classifier_infer.py --load_model_path models/rte_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/RTE/test_nolabel.tsv \
                                           --prediction_path datasets/RTE/prediction.tsv \
@@ -363,11 +363,11 @@ python3 inference/run_classifier_infer.py --load_model_path models/rte_classifie
 利用在MNLI-m上微调过的[BERT-Base-uncased](https://share.weiyun.com/vsul7HBQ)模型，在STS-B数据集上做微调和预测示例：
 ```
 python3 finetune/run_regression.py --pretrained_model_path models/mnli-m_classifier_del_model.bin \
-								   --vocab_path models/google_uncased_en_vocab.txt \
+                                   --vocab_path models/google_uncased_en_vocab.txt \
                                    --config_path models/bert/base_config.json \
                                    --train_path datasets/STS-B/train.tsv \
                                    --dev_path datasets/STS-B/dev.tsv \
-								   --output_model_path models/sts-b_regression_model.bin \
+                                   --output_model_path models/sts-b_regression_model.bin \
                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_regression_infer.py --load_model_path models/sts-b_regression_model.bin \
@@ -381,18 +381,18 @@ python3 inference/run_regression_infer.py --load_model_path models/sts-b_regress
 ```
 python3 finetune/run_regression.py --pretrained_model_path models/mnli-m_classifier_del_model.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/STS-B/train.tsv \
                                    --dev_path datasets/STS-B/dev.tsv \
-								   --output_model_path models/sts-b_regression_model.bin \
+                                   --output_model_path models/sts-b_regression_model.bin \
                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_regression_infer.py --load_model_path models/sts-b_regression_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
-								          --merges_path models/huggingface_gpt2_merges.txt \
-								          --tokenizer bpe \
+                                          --merges_path models/huggingface_gpt2_merges.txt \
+                                          --tokenizer bpe \
                                           --config_path models/xlm-roberta/base_config.json \
                                           --test_path datasets/STS-B/test_nolabel.tsv \
                                           --prediction_path datasets/STS-B/prediction.tsv \
