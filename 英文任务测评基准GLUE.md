@@ -18,12 +18,13 @@ python3 inference/run_classifier_infer.py --load_model_path models/cola_classifi
                                           --seq_length 128 --labels_num 2
 ```
 利用[RoBERTa-Base](https://share.weiyun.com/3318LGJ4)在CoLA数据集上做微调和预测示例：
-由于RoBERTa-Base预训练权重使用了和BERT-Base-uncased不同的特殊字符，因此我们需要在 tencentpretrain/utils/constants.py 中修改特殊字符映射表路径，从 models/special_tokens_map.json 改为 models/xlmroberta_special_tokens_map.json
+由于RoBERTa-Base预训练权重使用了和BERT-Base-uncased不同的特殊字符，因此我们需要在 *tencentpretrain/utils/constants.py* 中修改特殊字符映射表路径，从 
+*models/special_tokens_map.json* 改为 *models/xlmroberta_special_tokens_map.json*
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/roberta_base.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
-								   --merges_path models/huggingface_gpt2_merges.txt \
-								   --tokenizer bpe \
+                                   --merges_path models/huggingface_gpt2_merges.txt \
+                                   --tokenizer bpe \
                                    --config_path models/xlm-roberta/base_config.json \
                                    --train_path datasets/CoLA/train.tsv \
                                    --dev_path datasets/CoLA/dev.tsv \
