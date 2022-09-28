@@ -176,7 +176,7 @@ Notice that *corpora/book_review.txt* (instead of *corpora/book_review_bert.txt*
 <br>
 
 ## Downstream task fine-tuning with BERT
-Besides classification, TencentPretrain also supports other downstream tasks. For example, *run_classifier.py* can be also used for text pair classification. We can download the text pair classification dataset LCQMC in [Datasets](https://github.com/dbiir/UER-py/wiki/Datasets) section and fine-tune the pre-trained model on it: 
+Besides classification, TencentPretrain also supports other downstream tasks. For example, *run_classifier.py* can be also used for text pair classification. We can download the text pair classification dataset LCQMC in [Datasets](https://github.com/Tencent/TencentPretrain/wiki/Datasets) section and fine-tune the pre-trained model on it: 
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
@@ -258,7 +258,7 @@ CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_
 The results of *google_zh_model.bin* are 79.1/63.8 (Accuracy/Marco F1).
 *--folds_num* specifies the number of rounds of cross-validation.
 *--output_path* specifies the path of the fine-tuned model. *--folds_num* models are saved and the *fold ID* suffix is added to the model's name.
-*--train_features_path* specifies the path of out-of-fold (OOF) predictions. *run_classifier_cv.py* generates probabilities over classes on each fold by training a model on the other folds in the dataset. *train_features.npy* can be used as features for stacking. More details are introduced in [*Competition solutions*](https://iwiki.woa.com/pages/viewpage.action?pageId=1911042186) section.
+*--train_features_path* specifies the path of out-of-fold (OOF) predictions. *run_classifier_cv.py* generates probabilities over classes on each fold by training a model on the other folds in the dataset. *train_features.npy* can be used as features for stacking. More details are introduced in [*Competition solutions*](https://github.com/Tencent/TencentPretrain/wiki/Competition-solutions) section.
 
 We can further try different pre-trained models. For example, we download [*RoBERTa-wwm-ext-large from HIT*](https://github.com/ymcui/Chinese-BERT-wwm) and convert it into TencentPretrain format:
 ```
@@ -528,4 +528,4 @@ The text is tokenized by the SentencePiece model trained on the CLUECorpusSmall 
 To use character-based tokenizer, one can use *--vocab_path models/google_zh_vocab.txt* and *--tokenizer char* to substitute *--spm_model_path models/cluecorpussmall_spm.model* and other options are the same as above.
 *models/google_zh_vocab.txt* can be used since it is based on character for Chinese.
 
-More details can be found in [Tokenization and vocabulary](https://github.com/dbiir/UER-py/wiki/https://github.com/dbiir/UER-py/wiki/Tokenization-and-vocabulary).
+More details can be found in [Tokenization and vocabulary](https://github.com/Tencent/TencentPretrain/wiki/Tokenization-and-vocabulary).
