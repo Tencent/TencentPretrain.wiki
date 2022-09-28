@@ -49,7 +49,7 @@ usage: pretrain.py [-h] [--dataset_path DATASET_PATH]
                    [--log_level {ERROR,INFO,DEBUG,NOSET}]
                    [--log_file_level {ERROR,INFO,DEBUG,NOSET}]
 ```
-Most pre-training models can be divided into 5 components: embedding, encoder, target embedding (optional), decoder (optional), and target. TencentPretrain consists of these components (*--embedding --encoder --tgt_embedding --decoder --target*) , and each component includes abundant modules. Users can construct a pre-training model efficiently by combining these modules. More use cases are found in [Pretraining model examples](https://iwiki.woa.com/pages/viewpage.action?pageId=1911042181).
+Most pre-training models can be divided into 5 components: embedding, encoder, target embedding (optional), decoder (optional), and target. TencentPretrain consists of these components (*--embedding --encoder --tgt_embedding --decoder --target*) , and each component includes abundant modules. Users can construct a pre-training model efficiently by combining these modules. More use cases are found in [Pretraining model examples](https://github.com/Tencent/TencentPretrain/wiki/Pretraining-model-examples).
 Take encoder as an example, TencentPretrain consists of the abundant encoder modules, for example:
 - lstm: LSTM
 - gru: GRU
