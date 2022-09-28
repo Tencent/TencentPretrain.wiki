@@ -1,8 +1,8 @@
-TencentPretrain has been used in winning solutions of many competitions. In this section, we provide some examples of using TencentPretrain to achieve SOTA results on competitions, such as CLUE. One can obtain the NLP competition datasets from [Datasets](https://iwiki.woa.com/pages/viewpage.action?pageId=1911042158) section:
+TencentPretrain has been used in winning solutions of many competitions. In this section, we provide some examples of using TencentPretrain to achieve SOTA results on competitions, such as CLUE. One can obtain the NLP competition datasets from [Datasets](https://github.com/Tencent/TencentPretrain/wiki/Datasets) section:
 
 - Chinese Language Understanding Evaluation benchmark, CLUE
     + [__Classification__](https://github.com/Tencent/TencentPretrain/wiki/CLUE-Classification)
-    + [__Reading comprehension__](https://github.com/Tencent/TencentPretrain/wiki/CLUE-Classification)
+    + [__Reading comprehension__](https://github.com/Tencent/TencentPretrain/wiki/CLUE-MRC)
     + [__Named entity recognition__](https://github.com/Tencent/TencentPretrain/wiki/CLUE-NER)
 - The Evaluation of Weibo Emotion Classification Technology, [__SMP2020-EWECT__](https://github.com/Tencent/TencentPretrain/wiki/SMP2020-EWECT)
 
