@@ -1,4 +1,4 @@
-以下是[CLUE分类任务](https://www.cluebenchmarks.com/classification.html)解决方案的简要介绍。本章节主要关注单模型。关于模型集成的更多详细信息，请参见[这里](https://iwiki.woa.com/pages/viewpage.action?pageId=663938367)。
+以下是[CLUE分类任务](https://www.cluebenchmarks.com/classification.html)解决方案的简要介绍。本章节主要关注单模型。关于模型集成的更多详细信息，请参见[这里](https://github.com/Tencent/TencentPretrain/wiki/SMP2020微博情绪分类技术评测)。
 
 ### AFQMC
 首先做多任务学习，选择LCQMC和XNLI作为辅助任务：
