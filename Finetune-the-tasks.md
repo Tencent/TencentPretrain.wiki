@@ -1,4 +1,4 @@
-Currently, TencentPretrain supports the many downstream tasks, including text classification, pair classification, document-based question answering, sequence labeling, machine reading comprehension, etc. The options used for downstream task (specified by configuration file or command line) should be coincident with the pre-trained model. The pre-trained models used in this section can be found in [Modelzoo](https://iwiki.woa.com/pages/viewpage.action?pageId=1911042159).
+Currently, TencentPretrain supports the many downstream tasks, including text classification, pair classification, document-based question answering, sequence labeling, machine reading comprehension, etc. The options used for downstream task (specified by configuration file or command line) should be coincident with the pre-trained model. The pre-trained models used in this section can be found in [Modelzoo](https://github.com/Tencent/TencentPretrain/wiki/Modelzoo).
 
 ## Classification
 run_classifier.py adds two feedforward layers upon encoder layer.
