@@ -1,4 +1,4 @@
-Here is a short summary of our solution on [CCF-BDCI2021-Corrupted_Short_Message_Reconstruction](https://www.datafountain.cn/competitions/508). Seq2seq model is used to generate clean text from corrupted text. One can obtain the pre-trained models used below from [Modelzoo](https://iwiki.woa.com/pages/viewpage.action?pageId=1911042159) section:
+Here is a short summary of our solution on [CCF-BDCI2021-Corrupted_Short_Message_Reconstruction](https://www.datafountain.cn/competitions/508). Seq2seq model is used to generate clean text from corrupted text. One can obtain the pre-trained models used below from [Modelzoo](https://github.com/Tencent/TencentPretrain/wiki/Modelzoo) section:
 
 ### BART-base
 The example of fine-tuning and doing inference with [Chinese BART-base](https://share.weiyun.com/PIlmx3DZ):
