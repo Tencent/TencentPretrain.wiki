@@ -40,7 +40,7 @@ We need to specify the format of the output in pre-processing stage (*--data_pro
 - t5：masked language model (in sequence to sequence style)
 - prefixlm：prefix language model
 
-Notice that we should use the corpus (*--corpus_path*) whose format is in accordance with the *--data_processor* . More use cases are found in [Pretraining model examples](https://iwiki.woa.com/pages/viewpage.action?pageId=1911042181).
+Notice that we should use the corpus (*--corpus_path*) whose format is in accordance with the *--data_processor* . More use cases are found in [Pretraining model examples](https://github.com/Tencent/TencentPretrain/wiki/Pretraining-model-examples).
 
 *--processes_num n* denotes that n processes are used for pre-processing. More processes can speed up the preprocess stage but lead to more memory consumption. <br>
 *--dup_factor* denotes that instances are duplicated multiple times (when using static masking). Static masking is used in BERT. The masked words are determined in pre-processing stage. <br>
@@ -51,4 +51,4 @@ Notice that we should use the corpus (*--corpus_path*) whose format is in accord
 Sequence length is specified in pre-processing stage by *--seq_length* . The default value is 128. When doing incremental pre-training upon existing pre-trained model, *--seq_length* should be smaller than the maximum sequence length the pre-trained model supports (*--max_seq_length*).
 
 
-Vocabulary and tokenizer are also specified in pre-processing stage. More details are discussed in [Tokenization and vocabulary](https://iwiki.woa.com/pages/viewpage.action?pageId=1911042183) section.
+Vocabulary and tokenizer are also specified in pre-processing stage. More details are discussed in [Tokenization and vocabulary](https://github.com/Tencent/TencentPretrain/wiki/Tokenization-and-vocabulary) section.
