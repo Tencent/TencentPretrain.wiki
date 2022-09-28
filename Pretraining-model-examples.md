@@ -54,7 +54,7 @@ The corpus format of ALBERT is the identical with BERT. <br>
 *--factorized_embedding_parameterization* denotes that using factorized embedding parameterization to untie the embedding size from the hidden layer size. <br>
 *--parameter_sharing* denotes that sharing all parameters (including feed-forward and attention parameters) across layers. <br>
 we provide 4 configuration files for ALBERT model in *models/albert* folder, *base_config.json* , *large_config.json* , *xlarge_config.json* , *xxlarge_config.json* . <br>
-The example of doing incremental pre-training upon Google's ALBERT pre-trained models of different sizes (See model zoo for pre-trained weights):
+The example of doing incremental pre-training upon Google's ALBERT pre-trained models of different sizes:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
