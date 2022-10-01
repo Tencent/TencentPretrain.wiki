@@ -1,5 +1,5 @@
 ## Pre-training and text classification with BERT
-This section uses several commonly-used examples to demonstrate how to use TencentPretrain. More details are discussed in Instructions section. We firstly use BERT model on Douban book review classification dataset. We pre-train model on book review corpus and then fine-tune it on book review classification dataset. There are three input files: book review corpus, book review classification dataset, and vocabulary. All files are encoded in UTF-8 and included in this project.
+This section uses several commonly-used examples to demonstrate how to use TencentPretrain. More details are discussed in Instructions section. We firstly use BERT (a text pre-training model) on book review sentiment classification dataset. The dataset is collected by [this paper](http://www.cips-cl.org/static/anthology/CCL-2018/CCL-18-086.pdf) and is available [here](https://github.com/Embedding/Embedding.github.io/blob/master/extrinsic_eval_data.zip). We pre-train model on book review corpus and then fine-tune it on book review sentiment classification dataset. There are three input files: book review corpus, book review sentiment classification dataset, and vocabulary. All files are encoded in UTF-8 and included in this project.
 
 The format of the corpus for BERT is as follows (one sentence per line and documents are delimited by empty lines)：
 ```
@@ -12,7 +12,7 @@ doc2-sent1
 doc3-sent1
 doc3-sent2
 ```
-The book review corpus is obtained from book review classification dataset. We remove labels and split a review into two parts from the middle to construct a document with two sentences (see *book_review_bert.txt* in *corpora* folder). 
+The book review corpus is obtained from book review sentiment classification dataset. We remove labels and split a review into two parts from the middle to construct a document with two sentences (see *book_review_bert.txt* in *corpora* folder). 
 
 The format of the classification dataset is as follows:
 ```
@@ -31,7 +31,6 @@ python3 preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path mo
                       --dataset_path dataset.pt --processes_num 8 --data_processor bert
 ```
 Notice that *six>=1.12.0* is required.
-
 
 Pre-processing is time-consuming. Using multiple processes can largely accelerate the pre-processing speed (*--processes_num*). BERT tokenizer is used in default (*--tokenizer bert*). After pre-processing, the raw text is converted to *dataset.pt*, which is the input of *pretrain.py*. Then we download Google's pre-trained Chinese BERT model [*google_zh_model.bin*](https://share.weiyun.com/FR4rPxc4) (in TencentPretrain format and the original model is from [here](https://github.com/google-research/bert)), and put it in *models* folder. We load the pre-trained Chinese BERT model and further pre-train it on book review corpus. Pre-training model is usually composed of embedding, encoder, and target layers. To build a pre-training model, we should provide related information. Configuration file (*--config_path*) specifies the modules and hyper-parameters used by pre-training models. More details can be found in *models/bert/base_config.json*. Suppose we have a machine with 8 GPUs:
 ```
@@ -68,7 +67,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
 ```
 *--test_path* specifies the path of the file to be predicted. The file should contain text_a column.
 *--prediction_path* specifies the path of the file with prediction results.
-We need to explicitly specify the number of labels by *--labels_num*. Douban book review is a two-way classification dataset.
+We need to explicitly specify the number of labels by *--labels_num*. The above dataset is a two-way classification dataset.
 
 We can also use *google_zh_model.bin* and fine-tune it on downstream classification dataset:
 ```
@@ -100,7 +99,7 @@ As mentioned above, the information related to the model is generally placed in 
   "tie_weights": true
 }
 ```
-The embedding layer of BERT is the sum of word (token), position, and segment embeddings and therefore *"embedding": "word_pos_seg"* is used. BERT uses Transformer encoder (*"encoder": "transformer"*). Since the word token can attend to all tokens, we use *fully_visible* mask type (*"mask": "fully_visible"*). In terms of target, BERT uses Masked LM and Next Sentence Prediction (*"target": \["mlm", "sp"\]*). *"tie_weights": true* specifies that parameters are shared between the embedding layer and the layer before the softmax. The format of the *dataset.pt* should be specified in pre-training stage (*"data_processor": "bert"*) and should be coincident with the format in preprocess stage (*--data_processor bert*).
+The embedding layer of BERT is the sum of word (token), position, and segment embeddings and therefore *"embedding": \["word", "pos", "seg"\]* is used. BERT uses Transformer encoder (*"encoder": "transformer"*). Since the word token can attend to all tokens, we use *fully_visible* mask type (*"mask": "fully_visible"*). In terms of target, BERT uses Masked LM and Next Sentence Prediction (*"target": \["mlm", "sp"\]*). *"tie_weights": true* specifies that parameters are shared between the embedding layer and the layer before the softmax. The format of the *dataset.pt* should be specified in pre-training stage (*"data_processor": "bert"*) and should be coincident with the format in preprocess stage (*--data_processor bert*).
 
 <br>
 
