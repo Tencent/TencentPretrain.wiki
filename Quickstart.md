@@ -175,7 +175,9 @@ Notice that *corpora/book_review.txt* (instead of *corpora/book_review_bert.txt*
 <br>
 
 ## Downstream task fine-tuning with BERT
-Besides classification, TencentPretrain also supports other downstream tasks. We can download various datasets in [Downstream datasets](https://github.com/Tencent/TencentPretrain/wiki/Datasets) section. We could use *run_classifier.py* for text pair classification:
+Besides classification, TencentPretrain also supports other downstream tasks. Various datasets can be downloaded in [Downstream datasets](https://github.com/Tencent/TencentPretrain/wiki/Downstream-datasets) section. We respectively download LCQMC, MSRA-NER, CMRC2018 datasets and put them in *datasets* folder.
+
+We could use *run_classifier.py* for text pair classification:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
@@ -244,7 +246,7 @@ python3 inference/run_cmrc_infer.py --load_model_path models/cmrc_model.bin \
 <br>
 
 ## Cross validation for classification
-TencentPretrain supports cross validation for classification. The example of using cross validation on [SMP2020-EWECT](http://39.97.118.137/), a competition dataset:
+TencentPretrain supports cross validation for classification. The example of using cross validation on [SMP2020-EWECT](https://smp2020ewect.github.io/), a competition dataset:
 ```
 CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_path models/google_zh_model.bin \
                                                              --vocab_path models/google_zh_vocab.txt \
@@ -273,7 +275,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_mode
                                                                --output_model_path models/classifier_model.bin \
                                                                --folds_num 5 --epochs_num 3 --batch_size 32
 ```
-The results of *RoBERTa-wwm-ext-large* are 80.3/66.8 (Accuracy/Marco F1). Notice that *models/bert/large_config.json* configuration file is used.
+The results of *RoBERTa-wwm-ext-large* are 80.3/66.8 (Accuracy/Marco F1). Notice that *models/bert/large_config.json* configuration file is used. For ease of use, we have converted many pre-trained weights from other organizations into TencentPretrain format. One can see [Modelzoo](https://github.com/Tencent/TencentPretrain/wiki/Modelzoo) for more information.
 
 The example of using our [review-corpus RoBERTa-large](https://share.weiyun.com/hn7kp9bs) pre-trained model:
 ```
