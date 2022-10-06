@@ -293,7 +293,7 @@ Sometimes large model does not converge. We need to try different random seeds b
 <br>
 
 ## Using more encoders besides Transformer
-BERT is slow. It could be great if we can speed up the model and still achieve competitive performance. To achieve this goal, we select a 2-layers LSTM encoder to substitute 12-layers Transformer encoder. We firstly download [*cluecorpussmall_lstm_lm_model.bin*](https://share.weiyun.com/XFc4hcn6) for 2-layers LSTM encoder. The model is pre-trained on [CLUECorpusSmall](https://github.com/CLUEbenchmark/CLUECorpus2020) corpus for 500,000 steps:
+TencentPretrain supports encoders besides Transformer. We select a 2-layers LSTM encoder to substitute 12-layers Transformer encoder. We firstly download [*cluecorpussmall_lstm_lm_model.bin*](https://share.weiyun.com/poDHsFRu) for 2-layers LSTM encoder. The model is pre-trained on [CLUECorpusSmall](https://github.com/CLUEbenchmark/CLUECorpus2020) corpus for 500,000 steps:
 ```
 python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor lm
@@ -323,10 +323,10 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
                                            --pooling mean --labels_num 2
 ```
-We can achieve over 84.6 accuracy on testset, which is a competitive result. Using the same LSTM encoder without pre-training can only achieve around 81 accuracy.
+We can achieve around 85 accuracy on testset, which is a competitive result. Using the same LSTM encoder without pre-training can only achieve around 81 accuracy.
 <br>
 
-TencentPretrain also includes many other pre-training models. We download [*cluecorpussmall_elmo_model.bin*](https://share.weiyun.com/xezGTd86) for pre-trained ELMo model. The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
+TencentPretrain also includes many other pre-training models. We download [*cluecorpussmall_elmo_model.bin*](https://share.weiyun.com/rVfy4n3w) for pre-trained ELMo model. The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
 ```
 python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor bilm
@@ -389,7 +389,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --prediction_path datasets/chnsenticorp/prediction.tsv \
                                           --pooling mean --labels_num 2
 ```
-Users can download *cluecorpussmall_gatedcnn_lm_model.bin* from [here](https://share.weiyun.com/VLe8O6kM). The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
+Users can download *cluecorpussmall_gatedcnn_lm_model.bin* from [here](https://share.weiyun.com/82xnmi9l). The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
 ```
 python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor lm
