@@ -321,9 +321,9 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --config_path models/rnn_config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
-                                           --pooling mean --labels_num 2
+                                          --pooling mean --labels_num 2
 ```
-We can achieve around 85 accuracy on testset, which is a competitive result. Using the same LSTM encoder without pre-training can only achieve around 81 accuracy.
+We can achieve around 85 accuracy on testset, which is a competitive result. Using the same LSTM encoder without pre-training only achieves around 81 accuracy.
 <br>
 
 TencentPretrain also includes many other pre-training models. We download [*cluecorpussmall_elmo_model.bin*](https://share.weiyun.com/rVfy4n3w) for pre-trained ELMo model. The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
@@ -338,55 +338,55 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --total_steps 500000 --save_checkpoint_steps 100000 \
                     --learning_rate 5e-4 --batch_size 64
 ```
-We remove the training step suffix of pre-trained model. Then we do further pre-training and fine-tune on Chnsenticorp sentiment classification dataset:
+We remove the training step suffix of pre-trained model. Then we do further pre-training and fine-tune on book review sentiment classification dataset:
 ```
-python3 preprocess.py --corpus_path corpora/chnsenticorp.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 192 --data_processor bilm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
                     --config_path models/birnn_config.json \
-                    --output_model_path models/chnsenticorp_elmo_model.bin \
+                    --output_model_path models/book_review_elmo_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 \
                     --learning_rate 5e-4 --batch_size 64
 
-mv models/chnsenticorp_elmo_model.bin-5000 models/chnsenticorp_elmo_model.bin
+mv models/book_review_elmo_model.bin-5000 models/book_review_elmo_model.bin
 
-python3 finetune/run_classifier.py --pretrained_model_path models/chnsenticorp_elmo_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/book_review_elmo_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/birnn_config.json \
-                                   --train_path datasets/chnsenticorp/train.tsv \
-                                   --dev_path datasets/chnsenticorp/dev.tsv \
-                                   --test_path datasets/chnsenticorp/test.tsv \
+                                   --train_path datasets/douban_book_review/train.tsv \
+                                   --dev_path datasets/douban_book_review/dev.tsv \
+                                   --test_path datasets/douban_book_review/test.tsv \
                                    --learning_rate 5e-4 --epochs_num 5 --batch_size 64 --seq_length 192 \
                                    --pooling max
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/birnn_config.json \
-                                          --test_path datasets/chnsenticorp/test_nolabel.tsv \
-                                          --prediction_path datasets/chnsenticorp/prediction.tsv \
+                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/douban_book_review/prediction.tsv \
                                           --seq_length 192 --pooling max --labels_num 2
 ```
-*corpora/chnsenticorp.txt* is obtained from Chnsenticorp dataset and labels are removed.
+*corpora/book_review.txt* is obtained from book review sentiment classification dataset and labels are removed.
 
-The example of fine-tuning GatedCNN on Chnsenticorp dataset:
+The example of fine-tuning GatedCNN on classification dataset:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/gatedcnn_9_config.json \
-                                   --train_path datasets/chnsenticorp/train.tsv \
-                                   --dev_path datasets/chnsenticorp/dev.tsv \
-                                   --test_path datasets/chnsenticorp/test.tsv \
+                                   --train_path datasets/douban_book_review/train.tsv \
+                                   --dev_path datasets/douban_book_review/dev.tsv \
+                                   --test_path datasets/douban_book_review/test.tsv \
                                    --learning_rate 5e-5 --epochs_num 5 --batch_size 64 \
                                    --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/gatedcnn_9_config.json \
-                                          --test_path datasets/chnsenticorp/test_nolabel.tsv \
-                                          --prediction_path datasets/chnsenticorp/prediction.tsv \
+                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/douban_book_review/prediction.tsv \
                                           --pooling mean --labels_num 2
 ```
 Users can download *cluecorpussmall_gatedcnn_lm_model.bin* from [here](https://share.weiyun.com/82xnmi9l). The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
