@@ -424,9 +424,9 @@ python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gpt2_seq
                                --test_path beginning.txt --prediction_path generated_text.txt \
                                --seq_length 128
 ```
-Users can download *cluecorpussmall_gpt2_seq1024_model.bin* from [here](https://share.weiyun.com/0eAlQWRB). *beginning.txt* contains the beginning of a document.
+Users can download *cluecorpussmall_gpt2_seq1024_model.bin* from [here](https://share.weiyun.com/e2HnQEvn). *beginning.txt* contains the beginning of a document.
 
-The example of using [LSTM language model](https://share.weiyun.com/XFc4hcn6) to generate text:
+The example of using [LSTM language model](https://share.weiyun.com/poDHsFRu) to generate text:
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
@@ -435,7 +435,7 @@ python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_lstm_lm_
                                --seq_length 128
 ```
 
-The example of using [GatedCNN language model](https://share.weiyun.com/VLe8O6kM) to generate text:
+The example of using [GatedCNN language model](https://share.weiyun.com/82xnmi9l) to generate text:
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
