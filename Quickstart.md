@@ -469,9 +469,9 @@ python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 --report_steps 500 \
                     --learning_rate 1e-4 --batch_size 64 \
-                    --data_processor mlm --target mlm --tie_weights
+                    --data_processor mlm --target mlm
 ```
-In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/text datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on files in *datasets/douban_book_review/* folder and put them in *datasets/douban_book_review_seg/* folder:
+In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/test datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on files in *datasets/douban_book_review/* folder and put them in *datasets/douban_book_review_seg/* folder:
 ```
 mv models/book_review_word_model.bin-5000 models/book_review_word_model.bin
 
@@ -505,7 +505,7 @@ python3 pretrain.py --dataset_path book_review_word_sentencepiece_dataset.pt \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 --report_steps 500 \
                     --learning_rate 1e-4 --batch_size 64 \
-                    --data_processor mlm --target mlm --tie_weights
+                    --data_processor mlm --target mlm
 
 mv models/book_review_word_sentencepiece_model.bin-5000 models/book_review_word_sentencepiece_model.bin
 
