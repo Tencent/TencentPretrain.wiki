@@ -9,32 +9,47 @@ usage: pretrain.py [-h] [--dataset_path DATASET_PATH]
                    [--batch_size BATCH_SIZE]
                    [--instances_buffer_size INSTANCES_BUFFER_SIZE]
                    [--labels_num LABELS_NUM] [--dropout DROPOUT] [--seed SEED]
-                   [--tokenizer {bert,bpe,char,space,xlmroberta}]
+                   [--tokenizer {bert,bpe,char,space,xlmroberta,image,text_image}]
                    [--vocab_path VOCAB_PATH] [--merges_path MERGES_PATH]
                    [--spm_model_path SPM_MODEL_PATH]
+                   [--do_lower_case {true,false}]
+                   [--vqgan_model_path VQGAN_MODEL_PATH]
+                   [--vqgan_config_path VQGAN_CONFIG_PATH]
                    [--tgt_tokenizer {bert,bpe,char,space,xlmroberta}]
                    [--tgt_vocab_path TGT_VOCAB_PATH]
                    [--tgt_merges_path TGT_MERGES_PATH]
                    [--tgt_spm_model_path TGT_SPM_MODEL_PATH]
-                   [--embedding {word,word_pos,word_pos_seg,word_sinusoidalpos,dual}]
+                   [--tgt_do_lower_case {true,false}]
+                   [--embedding {word,pos,seg,sinusoidalpos,patch,speech,word_patch,dual} [{word,pos,seg,sinusoidalpos,patch,speech,word_patch,dual} ...]]
+                   [--tgt_embedding {word,pos,seg,sinusoidalpos,patch,speech,word_patch,dual} [{word,pos,seg,sinusoidalpos,patch,speech,word_patch,dual} ...]]
                    [--max_seq_length MAX_SEQ_LENGTH]
-                   [--relative_position_embedding]
-                   [--relative_attention_buckets_num RELATIVE_ATTENTION_BUCKETS_NUM]
-                   [--remove_embedding_layernorm] [--remove_attention_scale]
+                   [--relative_position_embedding] [--share_embedding]
+                   [--remove_embedding_layernorm]
+                   [--factorized_embedding_parameterization]
                    [--encoder {transformer,rnn,lstm,gru,birnn,bilstm,bigru,gatedcnn,dual}]
+                   [--decoder {None,transformer}]
                    [--mask {fully_visible,causal,causal_with_prefix}]
                    [--layernorm_positioning {pre,post}]
-                   [--feed_forward {dense,gated}] [--remove_transformer_bias]
+                   [--feed_forward {dense,gated}]
+                   [--relative_attention_buckets_num RELATIVE_ATTENTION_BUCKETS_NUM]
+                   [--remove_attention_scale] [--remove_transformer_bias]
                    [--layernorm {normal,t5}] [--bidirectional]
-                   [--factorized_embedding_parameterization]
                    [--parameter_sharing] [--has_residual_attention]
-                   [--tgt_embedding {word,word_pos,word_pos_seg,word_sinusoidalpos}]
-                   [--decoder {None,transformer}]
-                   [--pooling {mean,max,first,last}]
-                   [--target {sp,lm,mlm,bilm,cls} [{sp,lm,mlm,bilm,cls} ...]]
-                   [--data_processor {bert,lm,mlm,bilm,albert,mt,t5,cls,prefixlm,gsg,bart}]
-                   [--tie_weights] [--has_lmtarget_bias] [--deep_init]
-                   [--whole_word_masking] [--span_masking]
+                   [--has_lmtarget_bias]
+                   [--target {sp,lm,mlm,bilm,cls,clr} [{sp,lm,mlm,bilm,cls,clr} ...]]
+                   [--tie_weights] [--pooling {mean,max,first,last}]
+                   [--image_height IMAGE_HEIGHT] [--image_width IMAGE_WIDTH]
+                   [--patch_size PATCH_SIZE] [--channels_num CHANNELS_NUM]
+                   [--image_preprocess IMAGE_PREPROCESS [IMAGE_PREPROCESS ...]]
+                   [--sampling_rate SAMPLING_RATE]
+                   [--audio_preprocess AUDIO_PREPROCESS [AUDIO_PREPROCESS ...]]
+                   [--max_audio_frames MAX_AUDIO_FRAMES]
+                   [--conv_layers_num CONV_LAYERS_NUM]
+                   [--audio_feature_size AUDIO_FEATURE_SIZE]
+                   [--conv_channels CONV_CHANNELS]
+                   [--conv_kernel_sizes CONV_KERNEL_SIZES [CONV_KERNEL_SIZES ...]]
+                   [--data_processor {bert,lm,mlm,bilm,albert,mt,t5,cls,prefixlm,gsg,bart,cls_mlm,vit,vilt,clip,s2t,beit,dalle}]
+                   [--deep_init] [--whole_word_masking] [--span_masking]
                    [--span_geo_prob SPAN_GEO_PROB]
                    [--span_max_length SPAN_MAX_LENGTH]
                    [--learning_rate LEARNING_RATE] [--warmup WARMUP] [--fp16]
@@ -45,21 +60,23 @@ usage: pretrain.py [-h] [--dataset_path DATASET_PATH]
                    [--gpu_ranks GPU_RANKS [GPU_RANKS ...]]
                    [--master_ip MASTER_IP] [--backend {nccl,gloo}]
                    [--deepspeed] [--deepspeed_config DEEPSPEED_CONFIG]
+                   [--deepspeed_checkpoint_activations]
+                   [--deepspeed_checkpoint_layers_num DEEPSPEED_CHECKPOINT_LAYERS_NUM]
                    [--local_rank LOCAL_RANK] [--log_path LOG_PATH]
-                   [--log_level {ERROR,INFO,DEBUG,NOSET}]
-                   [--log_file_level {ERROR,INFO,DEBUG,NOSET}]
+                   [--log_level {ERROR,INFO,DEBUG,NOTSET}]
+                   [--log_file_level {ERROR,INFO,DEBUG,NOTSET}]
 ```
-Most pre-training models can be divided into 5 components: embedding, encoder, target embedding (optional), decoder (optional), and target. TencentPretrain consists of these components (*--embedding --encoder --tgt_embedding --decoder --target*) , and each component includes abundant modules. Users can construct a pre-training model efficiently by combining these modules. More use cases are found in [Pretraining model examples](https://github.com/Tencent/TencentPretrain/wiki/Pretraining-model-examples).
-Take encoder as an example, TencentPretrain consists of the abundant encoder modules, for example:
+Most pre-training models can be divided into 5 parts: embedding, encoder, target embedding (optional), decoder (optional), and target. TencentPretrain consists of these parts (*--embedding --encoder --tgt_embedding --decoder --target*) , and each part includes abundant modules. Users can construct a pre-training model efficiently by combining these modules. More use cases are found in [Pretraining model examples](https://github.com/Tencent/TencentPretrain/wiki/Pretraining-model-examples).
+Take encoder as an example, TencentPretrain consists of abundant encoder modules, for example:
 - lstm: LSTM
 - gru: GRU
 - bilstm: bi-LSTM (different from *--encoder lstm* with *--bidirectional* , see [the issue](https://github.com/pytorch/pytorch/issues/4930) for more details)
 - gatedcnn: GatedCNN
-- transformer: BERT (*--encoder transformer --mask fully_visible*); GPT-2 (*--encoder transformer --mask causal --layernorm_positioning pre*)
+- transformer: Support BERT (*--encoder transformer --mask fully_visible*), GPT-2 (*--encoder transformer --mask causal --layernorm_positioning pre*), etc.
 
 The dataset format specified in pre-training stage (*--data_processor*) should be coincident with the dataset format specified in pre-processing stage.
 
-In pre-training stage, we should provide the path, model, training environment and other information.
+In pre-training stage, we should provide information about path, model, training environment, etc.
 In terms of path information, it is usually necessary to provide the dataset path (*--dataset_path*), configuration path (*--config_path*), pre-trained model path (*--output_model_path*).
 Model information is usually placed in the configuration file (*--config_path*). The information explicitly specified in command line can overwrite the information in configuration file.
 Training environment information is usually specified by *--world_size* and *--gpu_ranks* , which are discussed in the rest of the section.
@@ -73,7 +90,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin \
                     --data_processor bert \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 The input of pre-training is specified by *--dataset_path* .
 The example of pre-training on single GPU (the ID of GPU is 3):
@@ -82,7 +99,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin --gpu_ranks 3 \
                     --data_processor bert \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 The example of pre-training on a single machine with 8 GPUs:
 ```
@@ -91,7 +108,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --data_processor bert \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 *--world_size* specifies the number of processes (and GPUs) used for pre-training. <br>
 *--gpu_ranks* specifies the ID for each process and GPU. The IDs are from *0* to *n-1*, where *n* is the number of processes used for pre-training.
@@ -103,7 +120,7 @@ CUDA_VISIBLE_DEVICES=1,2,3,5 python3 pretrain.py --dataset_path dataset.pt \
                                                  --output_model_path models/output_model.bin \
                                                  --world_size 4 --gpu_ranks 0 1 2 3 \
                                                  --data_processor bert \
-                                                 --embedding word_pos_seg \
+                                                 --embedding word pos seg \
                                                  --encoder transformer --mask fully_visible \
                                                  --target mlm sp
 ```
@@ -119,7 +136,7 @@ Node-0 : python3 pretrain.py --dataset_path dataset.pt --vocab_path models/googl
                              --total_steps 100000 --save_checkpoint_steps 10000 --report_steps 100 \
                              --master_ip tcp://9.73.138.133:12345 \
                              --data_processor bert \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                             --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 
 Node-1 : python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                              --config_path models/bert/base_config.json \
@@ -128,7 +145,7 @@ Node-1 : python3 pretrain.py --dataset_path dataset.pt --vocab_path models/googl
                              --total_steps 100000 \
                              --master_ip tcp://9.73.138.133:12345 \
                              --data_processor bert \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                             --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 The IP of Node-0 is 9.73.138.133 . <br>
 *--total_steps* specifies the training steps.
