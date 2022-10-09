@@ -9,3 +9,5 @@ TencentPretrain has been used in winning solutions of many competitions. In this
 - The Evaluation of Chinese Implicit Sentiment Analysis, [__SMP2019-ECISA__](https://github.com/Tencent/TencentPretrain/wiki/SMP2019-ECISA)
 
 - Corrupted Short Message Reconstruction, [__CCF-BDCI2021-Corrupted_Short_Message_Reconstruction__](https://github.com/Tencent/TencentPretrain/wiki/CCF-BDCI2021-Corrupted_Short_Message_Reconstruction)
+
+- General Language Understanding Evaluation benchmark, [__GLUE__](https://github.com/Tencent/TencentPretrain/wiki/GLUE)
