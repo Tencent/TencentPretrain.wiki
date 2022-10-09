@@ -3,7 +3,7 @@ TencentPretrain allows users to combine different modules (e.g. embedding, encod
 ## RoBERTa
 The example of pre-processing and pre-training for RoBERTa:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
                       --data_processor mlm
 
@@ -12,14 +12,14 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 RoBERTa uses dynamic masking, mlm target, and allows a sample to contain contents from multiple documents.
 We don't recommend to use *--full_sentences* when the document is short (e.g. reviews).
 Notice that RoBERTa removes NSP target. The corpus for RoBERTa stores one document per line, which is different from corpus used by BERT. In addition, *--data_processor* specified in pre-training stage should be the same with pre-process stage.
 RoBERTa can load BERT models for incremental pre-training (and vice versa). The example of doing incremental pre-training upon existing BERT model:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
                       --data_processor mlm
 
@@ -29,13 +29,13 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 2e-5 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 
 ## ALBERT
 The example of pre-processing and pre-training for ALBERT:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
                       --data_processor albert
 
@@ -44,7 +44,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 5e-5 \
                     --data_processor albert \
-                    --embedding word_pos_seg --factorized_embedding_parameterization \
+                    --embedding word pos seg --factorized_embedding_parameterization \
                     --encoder transformer --mask fully_visible --parameter_sharing \
                     --target mlm sp
 ```
@@ -56,7 +56,7 @@ The corpus format of ALBERT is the identical with BERT. <br>
 we provide 4 configuration files for ALBERT model in *models/albert* folder, *base_config.json* , *large_config.json* , *xlarge_config.json* , *xxlarge_config.json* . <br>
 The example of doing incremental pre-training upon Google's ALBERT pre-trained models of different sizes:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
                       --data_processor albert
 
@@ -66,7 +66,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 2e-5 \
                     --data_processor albert \
-                    --embedding word_pos_seg --factorized_embedding_parameterization \
+                    --embedding word pos seg --factorized_embedding_parameterization \
                     --encoder transformer --mask fully_visible --parameter_sharing \
                     --target mlm sp
 
@@ -76,7 +76,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 2e-5 \
                     --data_processor albert \
-                    --embedding word_pos_seg --factorized_embedding_parameterization \
+                    --embedding word pos seg --factorized_embedding_parameterization \
                     --encoder transformer --mask fully_visible --parameter_sharing \
                     --target mlm sp
 ```
@@ -85,7 +85,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 SpanBERT introduces span masking and span boundary objective. We only consider span masking here. NSP target is removed by SpanBERT.
 The example of pre-processing and pre-training for SpanBERT (static masking):
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 \
                       --dup_factor 20 --span_masking --span_geo_prob 0.3 --span_max_length 5 \
                       --data_processor mlm
@@ -96,12 +96,12 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
                     --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 *--dup_factor* specifies the number of times to duplicate the input data (with different masks). The default value is 5 .
 The example of pre-processing and pre-training for SpanBERT (dynamic masking):
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 \
                       --dynamic_masking --data_processor mlm
 
@@ -112,14 +112,14 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --span_masking --span_geo_prob 0.3 --span_max_length 5 \
                     --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 
 ## BERT-WWM
 BERT-WWM introduces whole word masking. MLM target is used here.
 The example of pre-processing and pre-training for BERT-WWM (static masking):
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 \
                       --dup_factor 20 --whole_word_masking \
                       --data_processor mlm
@@ -130,12 +130,12 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
                     --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 *--whole_word_masking* denotes that whole word masking is used. <br>
 The example of pre-processing and pre-training for BERT-WMM (dynamic masking):
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 \
                       --dynamic_masking --data_processor mlm
 
@@ -146,7 +146,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --whole_word_masking \
                     --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 BERT-WMM implemented in TencentPretrain is only applicable to Chinese. [jieba](https://github.com/fxsjy/jieba) is used as word segmentation tool (see *tencentpretrain/utils/data.py*):
 ```
@@ -158,7 +158,7 @@ One can change the code in *tencentpretrain/utils/data.py* to substitute jieba f
 ## GPT
 The example of pre-processing and pre-training for GPT:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
@@ -166,7 +166,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --data_processor lm \
-                    --embedding word_pos --encoder transformer --mask causal --target lm --tie_weights
+                    --embedding word pos --encoder transformer --mask causal --target lm --tie_weights
 ```
 The corpus format of GPT is the identical with RoBERTa. We can pre-train GPT through *--embedding word_pos --encoder transformer --mask causal --target lm --tie_weights* .
 In addition, we should modify the *models/gpt2/config.json* , removing *"remove_embedding_layernorm": true* and *"remove_embedding_layernorm": true* options.
@@ -174,7 +174,7 @@ In addition, we should modify the *models/gpt2/config.json* , removing *"remove_
 ## GPT-2
 The example of pre-processing and pre-training for GPT-2:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
@@ -182,7 +182,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --data_processor lm \
-                    --embedding word_pos --remove_embedding_layernorm \
+                    --embedding word pos --remove_embedding_layernorm \
                     --encoder transformer --mask causal --layernorm_positioning pre \
                     --target lm --tie_weights
 ```
@@ -191,7 +191,7 @@ The corpus format of GPT-2 is the identical with GPT and RoBERTa. Notice that th
 ## ELMo
 The example of pre-processing and pre-training for ELMo:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor bilm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt  \
@@ -207,7 +207,7 @@ The corpus format of ELMo is identical with GPT-2. We can pre-train ELMo through
 ## T5
 T5 proposes to use seq2seq model to unify NLU and NLG tasks. With extensive experiments, T5 recommend to use encoder-decoder architecture and BERT-style objective function (the model predicts the masked words). The example of using T5 for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 128 \
                       --dynamic_masking --data_processor t5
 
@@ -228,7 +228,7 @@ The corpus format of T5 is identical with GPT-2. *--relative_position_embedding*
 ## T5-v1_1
 T5-v1_1 includes several improvements compared to the original T5 model. The example of using T5-v1_1 for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 128 \
                       --dynamic_masking --data_processor t5
 
@@ -249,7 +249,7 @@ The corpus format of T5-v1_1 is identical with T5. *--feed_forward* denotes the 
 ## PEGASUS
 PEGASUS proposes to use GSG (gap sentence generation) pre-training target. GSG target aims to predict the sentences extracted from the document, which is beneficial to text summarization task. The example of using PEGASUS for pre-training:
 ```
-python3  preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
+python3  preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
                        --dataset_path dataset.pt --processes_num 8 --seq_length 512 --tgt_seq_length 256 \
                        --dup_factor 1 --data_processor gsg --sentence_selection_strategy lead
 
@@ -259,7 +259,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --learning_rate 1e-4 --batch_size 8 \
                     --data_processor gsg \
-                    --embedding word_sinusoidalpos --tgt_embedding word_sinusoidalpos --remove_embedding_layernorm --share_embedding \
+                    --embedding word sinusoidalpos --tgt_embedding word sinusoidalpos --remove_embedding_layernorm --share_embedding \
                     --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer \
                     --target lm --has_lmtarget_bias --tie_weights
 ```
@@ -268,7 +268,7 @@ The corpus format of PEGASUS is identical with BERT. In pre-processing stage, *-
 ## BART
 BART proposes to use seq2seq model reconstruct the corrupted document. The encoder handles the corrupted document and the decoder reconstruct it. BART explores different corruption strategies and recommends to use the combination of sentence permutation and text infilling (using a single MASK token to mask consecutive tokens). The example of using BART for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 512 --data_processor bart
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
@@ -278,7 +278,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --learning_rate 1e-4 --batch_size 8 \
                     --span_masking --span_geo_prob 0.3 --span_max_length 5 \
                     --data_processor bart \
-                    --embedding word_pos --tgt_embedding word_pos --share_embedding \
+                    --embedding word pos --tgt_embedding word pos --share_embedding \
                     --encoder transformer --mask fully_visible --decoder transformer \
                     --target lm --tie_weights --has_lmtarget_bias
 ```
@@ -292,7 +292,7 @@ python3 scripts/convert_xlmroberta_from_huggingface_to_tencentpretrain.py --inpu
 ```
 Since the special tokens used in original pre-trained XLM-RoBERTa model is different from the ones used in BERT, we need to change the path of  special tokens mapping file in *tencentpretrain/utils/constants.py* from *models/special_tokens_map.json* to *models/xlmroberta_special_tokens_map.json*. Then we do further pre-train upon the XLM-RoBERTa-base model:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt \
                       --spm_model_path models/xlmroberta_spm.model --tokenizer xlmroberta \
                       --dataset_path xlmroberta_zh_dataset.pt --processes_num 8 --seq_length 128 --dynamic_masking \
                       --data_processor mlm
@@ -304,7 +304,7 @@ python3 pretrain.py --dataset_path xlmroberta_zh_dataset.pt --spm_model_path mod
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --batch_size 8 \
                     --total_steps 100000 --save_checkpoint_steps 10000 --report_steps 100 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm
 ```
 Compared with commonly used BERT and RoBERTa models, original XLM-RoBERTa uses different tokenization strategy (*--tokenizer xlmroberta --spm_model_path models/xlmroberta_spm.model*) and special tokens mapping file.
 
@@ -319,14 +319,14 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --total_steps 5000 --save_checkpoint_steps 100 \
                     --data_processor prefixlm \
-                    --embedding word_pos_seg --encoder transformer --mask causal_with_prefix --target lm --tie_weights
+                    --embedding word pos seg --encoder transformer --mask causal_with_prefix --target lm --tie_weights
 ```
-[*csl_title_abstract.txt*](https://share.weiyun.com/LwuQwWVl) is a Chinese scientific literature corpus. The title and abstract sequences are separated by \t , which is the corpus format of *--data_processor prefixlm* . We can pre-train prefix LM model through *--mask causal_with_prefix* and *--target prefixlm*. Notice that the model use the segment information to determine which part is prefix. Therefore we have to use *--embedding word_pos_seg*.
+[*csl_title_abstract.txt*](https://share.weiyun.com/LwuQwWVl) is a Chinese scientific literature corpus. The title and abstract sequences are separated by \t , which is the corpus format of *--data_processor prefixlm* . We can pre-train prefix LM model through *--mask causal_with_prefix* and *--target prefixlm*. Notice that the model use the segment information to determine which part is prefix. Therefore we have to use *--embedding word pos seg*.
 
 ## RealFormer
 RealFormer proposes to use residual attention to achieve better performance with less pre-training budget. The example of using RealFormer for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
                       --data_processor mlm
 
@@ -335,14 +335,14 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --has_residual_attention --target mlm --tie_weights
+                    --embedding word pos seg --encoder transformer --mask fully_visible --has_residual_attention --target mlm --tie_weights
 ```
 *--has_residual_attention* is used to denote using residual attention in Transformer encoder.
 
 ## More combinations
 The example of using LSTM encoder and LM target for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
@@ -357,7 +357,7 @@ We use the *models/rnn_config.json* as configuration file.
 
 The example of using GRU encoder and LM target for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
@@ -371,7 +371,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 
 The example of using GatedCNN encoder and LM target for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
@@ -396,7 +396,7 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --total_steps 50000 --save_checkpoint_steps 10000 --report_steps 1000 \
                     --data_processor mt \
-                    --embedding word_sinusoidalpos --tgt_embedding word_sinusoidalpos \
+                    --embedding word sinusoidalpos --tgt_embedding word sinusoidalpos \
                     --encoder transformer --mask fully_visible --decoder transformer \
                     --target lm
 ```
@@ -413,7 +413,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 2000 --save_checkpoint_steps 1000 --learning_rate 2e-5 \
                     --data_processor cls \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible \
+                    --embedding word pos seg --encoder transformer --mask fully_visible \
                     --pooling first --target cls --labels_num 2
 ```
 Notice that we need to explicitly specify the number of labels by *--labels_num*. The format of the corpus for classification target is as follows (text and text pair classification):
@@ -456,6 +456,6 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 1000 --learning_rate 2e-5 \
                     --data_processor cls_mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible \
+                    --embedding word pos seg --encoder transformer --mask fully_visible \
                     --pooling first --target cls mlm --labels_num 2
 ```
