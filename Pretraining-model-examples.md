@@ -168,7 +168,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --data_processor lm \
                     --embedding word pos --encoder transformer --mask causal --target lm --tie_weights
 ```
-The corpus format of GPT is the identical with RoBERTa. We can pre-train GPT through *--embedding word_pos --encoder transformer --mask causal --target lm --tie_weights* .
+The corpus format of GPT is the identical with RoBERTa. We can pre-train GPT through *--embedding word pos --encoder transformer --mask causal --target lm --tie_weights* .
 In addition, we should modify the *models/gpt2/config.json* , removing *"remove_embedding_layernorm": true* and *"remove_embedding_layernorm": true* options.
 
 ## GPT-2
