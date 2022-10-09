@@ -10,7 +10,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_mode
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
                                    --epochs_num 3 --batch_size 64 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --embedding word pos seg --encoder transformer --mask fully_visible
 ```
 CLS embedding is used for prediction in default (*--pooling first*).
 
@@ -22,7 +22,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_mode
                                    --dev_path datasets/lcqmc/dev.tsv \
                                    --test_path datasets/lcqmc/test.tsv \
                                    --epochs_num 3 --batch_size 64 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --embedding word pos seg --encoder transformer --mask fully_visible
 ```
 One can download the LCQMC dataset in Datasets section and put it in *datasets* folder.
 
@@ -33,9 +33,9 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
                                           --seq_length 128 --labels_num 2 --output_logits --output_prob \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --embedding word pos seg --encoder transformer --mask fully_visible
 ```
-For classification, texts in *text_a* column are predicted. For pair classification, texts in *text_a* and *text_b* columns are are predicted. <br>
+For classification, texts in *text_a* column are predicted. For pair classification, texts in *text_a* and *text_b* columns are predicted. <br>
 *--labels_num* specifies the number of labels. <br>
 *--output_logits* denotes the predicted logits are outputted，whose column name is logits. <br>
 *--output_prob* denotes the predicted probabilities are outputted，whose column name is prob. <br>
