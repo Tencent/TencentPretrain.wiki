@@ -77,7 +77,7 @@ Take encoder as an example, TencentPretrain consists of abundant encoder modules
 The dataset format specified in pre-training stage (*--data_processor*) should be coincident with the dataset format specified in pre-processing stage.
 
 In pre-training stage, we should provide information about path, model, training environment, etc.
-In terms of path information, it is usually necessary to provide the dataset path (*--dataset_path*), configuration path (*--config_path*), pre-trained model path (*--output_model_path*).
+In terms of path information, it is usually necessary to provide the dataset path (*--dataset_path*), configuration path (*--config_path*), output model path (*--output_model_path*).
 Model information is usually placed in the configuration file (*--config_path*). The information explicitly specified in command line can overwrite the information in configuration file.
 Training environment information is usually specified by *--world_size* and *--gpu_ranks* , which are discussed in the rest of the section.
 
