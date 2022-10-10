@@ -50,9 +50,9 @@ Then we fine-tune the pre-trained model on downstream classification dataset. We
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32
 ``` 
 The default path of the fine-tuned classifier model is *models/finetuned_model.bin* . It is noticeable that the actual batch size of pre-training is *--batch_size* times *--world_size* ; The actual batch size of downstream task (e.g. classification) is *--batch_size* . 
@@ -61,8 +61,8 @@ Then we do inference with the fine-tuned model.
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2
 ```
 *--test_path* specifies the path of the file to be predicted. The file should contain text_a column.
@@ -74,9 +74,9 @@ We can also use *google_zh_model.bin* and fine-tune it on downstream classificat
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32
 ```
 
@@ -121,17 +121,17 @@ mv models/book_review_model.bin-5000 models/book_review_model.bin
 CUDA_VISIBLE_DEVICES=0,2 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_model.bin \
                                                             --vocab_path models/google_zh_vocab.txt \
                                                             --config_path models/bert/base_config.json \
-                                                            --train_path datasets/douban_book_review/train.tsv \
-                                                            --dev_path datasets/douban_book_review/dev.tsv \
-                                                            --test_path datasets/douban_book_review/test.tsv \
+                                                            --train_path datasets/book_review/train.tsv \
+                                                            --dev_path datasets/book_review/dev.tsv \
+                                                            --test_path datasets/book_review/test.tsv \
                                                             --output_model_path models/classifier_model.bin \
                                                             --epochs_num 3 --batch_size 32
 
 CUDA_VISIBLE_DEVICES=0,2 python3 inference/run_classifier_infer.py --load_model_path models/classifier_model.bin \
                                                                    --vocab_path models/google_zh_vocab.txt \
                                                                    --config_path models/bert/base_config.json \
-                                                                   --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                                                   --prediction_path datasets/douban_book_review/prediction.tsv \
+                                                                   --test_path datasets/book_review/test_nolabel.tsv \
+                                                                   --prediction_path datasets/book_review/prediction.tsv \
                                                                    --labels_num 2
 ```
 Notice that we explicitly specify the fine-tuned model path by *--output_model_path* in fine-tuning stage.
@@ -157,9 +157,9 @@ mv models/book_review_mlm_model.bin-5000 models/book_review_mlm_model.bin
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_mlm_model.bin \
                                                             --vocab_path models/google_zh_vocab.txt \
                                                             --config_path models/bert/base_config.json \
-                                                            --train_path datasets/douban_book_review/train.tsv \
-                                                            --dev_path datasets/douban_book_review/dev.tsv \
-                                                            --test_path datasets/douban_book_review/test.tsv \
+                                                            --train_path datasets/book_review/train.tsv \
+                                                            --dev_path datasets/book_review/dev.tsv \
+                                                            --test_path datasets/book_review/test.tsv \
                                                             --epochs_num 3 --batch_size 32
 ```
 In pre-training stage, we still use BERT-base configuration file *models/bert/base_config.json* . Since target is changed, we specify *--data_processor mlm --target mlm* in command line. There are multiple ways to specify the hyper-parameters and their priority order is as follows: command line, configuration file, and default setting. The hyper-parameters specified in command line can overwrite those specified in configuration file and default setting.
@@ -310,17 +310,17 @@ Then we remove the training step suffix of pre-trained model and fine-tune it on
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/rnn_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 1e-3 --epochs_num 5 --batch_size 64 \
                                    --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/rnn_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --pooling mean --labels_num 2
 ```
 We can achieve around 85 accuracy on testset, which is a competitive result. Using the same LSTM encoder without pre-training only achieves around 81 accuracy.
@@ -356,17 +356,17 @@ mv models/book_review_elmo_model.bin-5000 models/book_review_elmo_model.bin
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_elmo_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/birnn_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 5e-4 --epochs_num 5 --batch_size 64 --seq_length 192 \
                                    --pooling max
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/birnn_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --seq_length 192 --pooling max --labels_num 2
 ```
 *corpora/book_review.txt* is obtained from book review sentiment classification dataset and labels are removed.
@@ -376,17 +376,17 @@ The example of fine-tuning GatedCNN on classification dataset:
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/gatedcnn_9_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 5e-5 --epochs_num 5 --batch_size 64 \
                                    --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/gatedcnn_9_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --pooling mean --labels_num 2
 ```
 Users can download *cluecorpussmall_gatedcnn_lm_model.bin* from [here](https://share.weiyun.com/82xnmi9l). The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
@@ -410,9 +410,9 @@ The example of fine-tuning GPT-2 on classification dataset:
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gpt2_seq1024_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/gpt2/config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32 \
                                    --pooling mean
 ```
@@ -471,23 +471,23 @@ python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --learning_rate 1e-4 --batch_size 64 \
                     --data_processor mlm --target mlm
 ```
-In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/test datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on files in *datasets/douban_book_review/* folder and put them in *datasets/douban_book_review_seg/* folder:
+In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/test datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on files in *datasets/book_review/* folder and put them in *datasets/book_review_seg/* folder:
 ```
 mv models/book_review_word_model.bin-5000 models/book_review_word_model.bin
 
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_word_model.bin \
                                    --vocab_path models/book_review_word_vocab.txt --tokenizer space \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review_seg/train.tsv \
-                                   --dev_path datasets/douban_book_review_seg/dev.tsv \
-                                   --test_path datasets/douban_book_review_seg/test.tsv \
+                                   --train_path datasets/book_review_seg/train.tsv \
+                                   --dev_path datasets/book_review_seg/dev.tsv \
+                                   --test_path datasets/book_review_seg/test.tsv \
                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/book_review_word_vocab.txt --tokenizer space \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/douban_book_review_seg/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review_seg/prediction.tsv \
+                                          --test_path datasets/book_review_seg/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review_seg/prediction.tsv \
                                           --labels_num 2
 ```
 
@@ -512,16 +512,16 @@ mv models/book_review_word_sentencepiece_model.bin-5000 models/book_review_word_
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_word_sentencepiece_model.bin \
                                    --spm_model_path models/cluecorpussmall_spm.model \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --spm_model_path models/cluecorpussmall_spm.model \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2
 ```
 The text is tokenized by the SentencePiece model trained on the CLUECorpusSmall corpus (*--spm_model_path models/cluecorpussmall_spm.model*).
