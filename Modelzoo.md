@@ -31,9 +31,9 @@ or use it on downstream classification dataset：
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt --config_path models/bert/tiny_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 3e-4 --epochs_num 8 --batch_size 64
 ```
 
@@ -42,8 +42,8 @@ In fine-tuning stage, pre-trained models of different sizes usually require diff
 python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
                                         --vocab_path models/google_zh_vocab.txt \
                                         --config_path models/bert/tiny_config.json \
-                                        --train_path datasets/douban_book_review/train.tsv \
-                                        --dev_path datasets/douban_book_review/dev.tsv \
+                                        --train_path datasets/book_review/train.tsv \
+                                        --dev_path datasets/book_review/dev.tsv \
                                         --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
 ```
 We can reproduce the experimental results reported [here](https://huggingface.co/uer/chinese_roberta_L-2_H-128) through above grid search script.
@@ -79,9 +79,9 @@ or use it on downstream classification dataset：
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
                                    --spm_model_path models/cluecorpussmall_spm.model \
                                    --config_path models/bert/tiny_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 3e-4 --epochs_num 8 --batch_size 64
 ```
 
@@ -90,8 +90,8 @@ The example of using grid search to find best hyper-parameters for word-based mo
 python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
                                         --spm_model_path models/cluecorpussmall_spm.model \
                                         --config_path models/bert/tiny_config.json \
-                                        --train_path datasets/douban_book_review/train.tsv \
-                                        --dev_path datasets/douban_book_review/dev.tsv
+                                        --train_path datasets/book_review/train.tsv \
+                                        --dev_path datasets/book_review/dev.tsv
                                         --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
 ```
 We can reproduce the experimental results reported [here](https://huggingface.co/uer/roberta-tiny-word-chinese-cluecorpussmall) through above grid search script.
@@ -133,9 +133,9 @@ or use it on downstream classification dataset：
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gpt2_distil_seq1024_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/gpt2/distil_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 3e-5 --epochs_num 8 --batch_size 64
 ```
 
@@ -161,16 +161,16 @@ Take the CLUECorpusSmall ALBERT-base weight as an example, we download the CLUEC
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_albert_base_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt --config_path models/albert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 2e-5 --epochs_num 3 --batch_size 64
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/albert/base_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2
 ```
 
