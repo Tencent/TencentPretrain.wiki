@@ -6,9 +6,9 @@ The example of using *run_classifier.py*：
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 64 \
                                    --embedding word pos seg --encoder transformer --mask fully_visible
 ```
@@ -30,8 +30,8 @@ The example of using *inference/run_classifier_infer.py* to do inference:
 ```
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --seq_length 128 --labels_num 2 --output_logits --output_prob \
                                           --embedding word pos seg --encoder transformer --mask fully_visible
 ```
@@ -46,15 +46,15 @@ Since configuration file specifies which modules are used, we do not have to spe
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 64
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --seq_length 128 --labels_num 2 --output_logits --output_prob
 ```
 In the rest of the section, we do not explicitly specify the modules in command line for simplicity.
@@ -64,9 +64,9 @@ The example of using ALBERT for classification:
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_albert_base_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/albert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 4e-5 --epochs_num 5 --batch_size 32
 ```
 The performance of ALBERT is sensitive to hyper-parameter settings. Dropout is turned off in pre-training stage (See *models/albert/base_config.json*). It is recommended to set dropout to 0.1 in configuration file when fine-tuning ALBERT on downstream tasks. <br>
@@ -75,8 +75,8 @@ The example of doing inference for ALBERT:
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/albert/base_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2
 ```
 
@@ -85,17 +85,17 @@ The example of using GPT-2 for classification:
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gpt2_seq1024_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/gpt2/config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32 \
                                    --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/gpt2/config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2 --pooling mean
 ```
 We use *--pooling mean* to obtain text representation. *--pooling max* and *--pooling last* can also be used in above case. *--pooling first* is not suitable since language model is used (*--mask causal*). 
@@ -105,17 +105,17 @@ The example of using LSTM for classification:
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/rnn_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 1e-3 --epochs_num 5 --batch_size 64 \
                                    --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/rnn_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2 --pooling mean
 ```
 
@@ -124,17 +124,17 @@ The example of using ELMo for classification:
 python3 finetune/run_classifier.py --pretrained_model_path models/chnsenticorp_elmo_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/birnn_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 5e-4 --epochs_num 5 --batch_size 64 --seq_length 192 \
                                    --pooling max
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/birnn_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --seq_length 192 --labels_num 2 \
                                           --pooling max
 ```
@@ -144,17 +144,17 @@ The example of using GatedCNN for classification:
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/gatedcnn_9_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 5e-5 --epochs_num 5  --batch_size 64 \
                                    --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/gatedcnn_9_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2 --pooling mean
 ```
 
@@ -163,7 +163,7 @@ The example of training two sentiment analysis datasets:
 ```
 python3 finetune/run_classifier_mt.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
                                       --config_path models/bert/base_config.json \
-                                      --dataset_path_list datasets/douban_book_review/ datasets/chnsenticorp/ \
+                                      --dataset_path_list datasets/book_review/ datasets/chnsenticorp/ \
                                       --epochs_num 1 --batch_size 64
 ```
 *--dataset_path_list* specifies folder path list of different tasks. Each folder should contains train set *train.tsv* and development set *dev.tsv* .
@@ -173,8 +173,8 @@ TencentPretrain supports grid search for classification task:
 python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
                                         --vocab_path models/google_zh_vocab.txt \
                                         --config_path models/bert/tiny_config.json \
-                                        --train_path datasets/douban_book_review/train.tsv \
-                                        --dev_path datasets/douban_book_review/dev.tsv \
+                                        --train_path datasets/book_review/train.tsv \
+                                        --dev_path datasets/book_review/dev.tsv \
                                         --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
 ```
 We use grid search to find optimal batch size, learning rate, and the number of epochs.
@@ -186,9 +186,9 @@ python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_b
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/large_config.json \
                                    --output_model_path models/teacher_classifier_model.bin \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32
 ```
 Then we use the teacher model to do inference. The pesudo labels and logits are generated:
@@ -200,7 +200,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/teacher_class
                                           --prediction_path label_logits.tsv \
                                           --labels_num 2 --output_logits
 ```
-The input file *text.tsv* contains text to be predicted (see *datasets/douban_book_review/test_nolabel.tsv*). *text.tsv* could be downstream dataset, e.g. using *datasets/douban_book_review/train.tsv* as input (*--test_path*), or related external data. Larger transfer set often leads to better performance. <br>
+The input file *text.tsv* contains text to be predicted (see *datasets/book_review/test_nolabel.tsv*). *text.tsv* could be downstream dataset, e.g. using *datasets/book_review/train.tsv* as input (*--test_path*), or related external data. Larger transfer set often leads to better performance. <br>
 The output file *label_logits.tsv* contains label column and logits column. Then we obtain *text_label_logits.tsv* by combining *text.tsv* and *label_logits.tsv* . *text_label_logits.tsv* contains text_a column (text_a column and text_b column for pair classification), label column (hard label), and logits column (soft label). <br>
 Student model is BERT-tiny model. The pre-trained model is provided in model zoo.
 Then the student model learns the outputs (hard and soft labels) of the teacher model:
@@ -209,8 +209,8 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/tiny_config.json \
                                    --train_path text_label_logits.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 64 --soft_targets --soft_alpha 0.5
 ```
 *--soft_targets* denotes that the model uses logits (soft label) for training. Mean-squared-error (MSE) is used as loss function. <br>
@@ -221,9 +221,9 @@ TencentPretrain supports adversarial training methods:
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 64 \
                                    --use_adv --adv_type fgm
 ```
