@@ -60,7 +60,7 @@ The pre-trained Chinese weight links of different sizes:
 | [**L=4/H=512 (Small)**][roberta_wwm_small] |
 | [**L=8/H=512 (Medium)**][roberta_wwm_medium] |
 | [**L=12/H=768 (Base)**][roberta_wwm_base] |
-| [**L=24/H=1024 (Base)**][roberta_wwm_large] |
+| [**L=24/H=1024 (Large)**][roberta_wwm_large] |
 
 Take the RoBERTa-WWM Tiny weight as an example, we download the RoBERTa-WWM Tiny weight through the above link and put it in *models/* folder. We can either conduct further pre-training upon it:
 ```
