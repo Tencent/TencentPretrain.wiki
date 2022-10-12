@@ -48,6 +48,54 @@ python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpu
 ```
 We can reproduce the experimental results reported [here](https://huggingface.co/uer/chinese_roberta_L-2_H-128) through above grid search script.
 
+## Chinese RoBERTa-WWM Pre-trained Weights
+This is the set of 6 Chinese RoBERTa-WWM weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. Whole word masking (WWM) have better performance according to our experimental results. More details of these pre-trained weights are discussed [here](https://huggingface.co/uer/roberta-tiny-wwm-chinese-cluecorpussmall)
+
+The pre-trained Chinese weight links of different sizes:
+
+|           Link           |
+| :-----------------------:|
+| [**L=2/H=128 (Tiny)**][roberta_wwm_tiny] |
+| [**L=4/H=256 (Mini)**][roberta_wwm_mini] |
+| [**L=4/H=512 (Small)**][roberta_wwm_small] |
+| [**L=8/H=512 (Medium)**][roberta_wwm_medium] |
+| [**L=12/H=768 (Base)**][roberta_wwm_base] |
+| [**L=24/H=1024 (Base)**][roberta_wwm_large] |
+
+Take the RoBERTa-WWM Tiny weight as an example, we download the RoBERTa-WWM Tiny weight through the above link and put it in *models/* folder. We can either conduct further pre-training upon it:
+```
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
+                      --dataset_path dataset.pt --processes_num 8 --data_processor mlm
+
+python3 pretrain.py --dataset_path dataset.pt --pretrained_model_path models/cluecorpussmall_roberta_wwm_tiny_seq512_model.bin \
+                    --vocab_path models/google_zh_vocab.txt --config_path models/bert/tiny_config.json \
+                    --output_model_path models/output_model.bin \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
+                    --total_steps 5000 --save_checkpoint_steps 2500 --batch_size 64 \
+                    --data_processor mlm --target mlm
+```
+
+or use it on downstream classification dataset：
+```
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_tiny_seq512_model.bin \
+                                   --vocab_path models/google_zh_vocab.txt --config_path models/bert/tiny_config.json
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
+                                   --learning_rate 3e-4 --epochs_num 8 --batch_size 64
+```
+
+The example of using grid search to find best hyper-parameters for RoBERTa-WWM model:
+```
+python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_tiny_seq512_model.bin \
+                                        --vocab_path models/google_zh_vocab.txt \
+                                        --config_path models/bert/tiny_config.json \
+                                        --train_path datasets/book_review/train.tsv \
+                                        --dev_path datasets/book_review/dev.tsv
+                                        --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
+```
+We can reproduce the experimental results reported [here](https://huggingface.co/uer/roberta-tiny-wwm-chinese-cluecorpussmall) through above grid search script.
+
 ## Chinese word-based RoBERTa Pre-trained Weights
 This is the set of 5 Chinese word-based RoBERTa weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. Google sentencepiece is used as tokenizer tool and *models/cluecorpussmall_spm.model* is used as sentencepiece model. Most Chinese pre-trained weights are based on Chinese character. Compared with character-based models, word-based models are faster (because of shorter sequence length) and have better performance according to our experimental results. More details of these pre-trained weights are discussed [here](https://huggingface.co/uer/roberta-tiny-word-chinese-cluecorpussmall)
 
@@ -362,6 +410,13 @@ The link and detailed description of different pre-trained weights:
 [12_256]:https://share.weiyun.com/ST68rj0p
 [12_512]:https://share.weiyun.com/8rJaIsPd
 [12_768]:https://share.weiyun.com/RcXmUGXa
+
+[roberta_wwm_tiny]:https://share.weiyun.com/wRc4jbur
+[roberta_wwm_mini]:https://share.weiyun.com/Klq9jKU9
+[roberta_wwm_small]:https://share.weiyun.com/IXb3OY05
+[roberta_wwm_medium]:https://share.weiyun.com/6XyMKJTW
+[roberta_wwm_base]:https://share.weiyun.com/nz3OtO3X
+[roberta_wwm_large]:https://share.weiyun.com/RYIQacMJ
 
 [word_tiny]:https://share.weiyun.com/nxl2b09i
 [word_mini]:https://share.weiyun.com/djmNJStO
