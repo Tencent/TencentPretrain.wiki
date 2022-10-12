@@ -449,7 +449,7 @@ python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gatedcnn
 ## Using different tokenizers and vocabularies
 In most cases, we use *--vocab_path models/google_zh_vocab.txt* and *--tokenizer bert* to tokenize the text. Since most scripts in this project use *--tokenizer bert* in default, *--tokenizer* is not usually explicitly specified. Next we show more use cases of tokenizers and vocabularies.
 
-*--tokenizer bert* is based on character when processing Chinese. To pre-train word-based model and fine-tine it, we firstly do word segmentation on corpus and words are separated by spaces. Then we build vocabulary based on the corpus:
+*--tokenizer bert* is based on character when processing Chinese. To pre-train word-based model and fine-tine it, we firstly do word segmentation on *corpora/book_review.txt* corpus and words are separated by spaces. Then we build vocabulary based on the corpus:
 ```
 python3 scripts/build_vocab.py --corpus_path corpora/book_review_seg.txt \
                                --output_path models/book_review_word_vocab.txt \
