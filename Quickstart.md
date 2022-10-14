@@ -277,7 +277,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_mode
 ```
 The results of *RoBERTa-wwm-ext-large* are 80.3/66.8 (Accuracy/Marco F1). Notice that *models/bert/large_config.json* configuration file is used. For ease of use, we have converted many pre-trained weights from other organizations into TencentPretrain format. One can see [Modelzoo](https://github.com/Tencent/TencentPretrain/wiki/Modelzoo) for more information.
 
-The example of using our [review-corpus RoBERTa-large](https://share.weiyun.com/hn7kp9bs) pre-trained model:
+The example of using our [review-corpus RoBERTa-large](https://share.weiyun.com/xKSIKum5) pre-trained model:
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/review_roberta_large_model.bin \
                                                                --vocab_path models/google_zh_vocab.txt \
