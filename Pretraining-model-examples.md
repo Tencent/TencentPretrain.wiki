@@ -1,4 +1,4 @@
-TencentPretrain allows users to combine different modules (e.g. embedding, encoder, and target module) to construct pre-training models. Here are some examples of trying different combinations to implement frequently-used pre-training models. In most cases, configuration file specifies the pre-training modules. In this section, we explicitly specifies the module in command line. The modules specified in command line can overwrite those specified in configuration file.
+TencentPretrain allows users to combine different modules (e.g. embedding, encoder, and target module) to construct pre-training models. Here are some examples of trying different combinations to implement frequently-used pre-training models. In most cases, configuration file specifies the pre-training modules. In this section, we explicitly specify the module in command line. The modules specified in command line can overwrite those specified in configuration file.
 
 ## RoBERTa
 The example of pre-processing and pre-training for RoBERTa:
@@ -16,7 +16,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 ```
 RoBERTa uses dynamic masking, mlm target, and allows a sample to contain contents from multiple documents.
 We don't recommend to use *--full_sentences* when the document is short (e.g. reviews).
-Notice that RoBERTa removes NSP target. The corpus for RoBERTa stores one document per line, which is different from corpus used by BERT. In addition, *--data_processor* specified in pre-training stage should be the same with pre-process stage.
+Notice that RoBERTa removes NSP target. The corpus for RoBERTa stores one document per line, which is different from corpus used by BERT. In addition, *--data_processor* specified in pre-training stage should be the same with pre-processing stage.
 RoBERTa can load BERT models for incremental pre-training (and vice versa). The example of doing incremental pre-training upon existing BERT model:
 ```
 python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
@@ -205,7 +205,7 @@ The corpus format of ELMo is identical with GPT-2. We can pre-train ELMo through
 *--embedding word* denotes using traditional word embedding. LSTM does not require position embedding. In addition, we specify *--remove_embedding_layernorm* and the layernorm after word embedding is removed.
 
 ## T5
-T5 proposes to use seq2seq model to unify NLU and NLG tasks. With extensive experiments, T5 recommend to use encoder-decoder architecture and BERT-style objective function (the model predicts the masked words). The example of using T5 for pre-training:
+T5 proposes to use seq2seq model to unify NLU and NLG tasks. With extensive experiments, T5 recommends to use encoder-decoder architecture and BERT-style objective function (the model predicts the masked words). The example of using T5 for pre-training:
 ```
 python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 128 \
@@ -287,8 +287,8 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 We download multi-lingual pre-trained models [XLM-RoBERTa-base](https://huggingface.co/xlm-roberta-base), [XLM-RoBERTa-large](https://huggingface.co/xlm-roberta-large) and do further pre-training upon them. Take XLM-RoBERTa-base as an example, we firstly convert the pre-trained model into TencentPretrain format:
 ```
 python3 scripts/convert_xlmroberta_from_huggingface_to_tencentpretrain.py --input_model_path models/xlmroberta_base_model_huggingface.bin \
-                                                              --output_model_path models/xlmroberta_base_model_tencentpretrain.bin \
-                                                              --layers_num 12
+                                                                          --output_model_path models/xlmroberta_base_model_tencentpretrain.bin \
+                                                                          --layers_num 12
 ```
 Since the special tokens used in original pre-trained XLM-RoBERTa model is different from the ones used in BERT, we need to change the path of  special tokens mapping file in *tencentpretrain/utils/constants.py* from *models/special_tokens_map.json* to *models/xlmroberta_special_tokens_map.json*. Then we do further pre-train upon the XLM-RoBERTa-base model:
 ```
@@ -315,9 +315,9 @@ python3 preprocess.py --corpus_path corpora/csl_title_abstract.txt --vocab_path 
                       --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor prefixlm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/bert/base_config.json --output_model_path output_model.bin \
+                    --config_path models/bert/base_config.json --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
-                    --total_steps 5000 --save_checkpoint_steps 100 \
+                    --total_steps 5000 --save_checkpoint_steps 1000 \
                     --data_processor prefixlm \
                     --embedding word pos seg --encoder transformer --mask causal_with_prefix --target lm --tie_weights
 ```
