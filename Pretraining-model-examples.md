@@ -290,7 +290,7 @@ python3 scripts/convert_xlmroberta_from_huggingface_to_tencentpretrain.py --inpu
                                                                           --output_model_path models/xlmroberta_base_model_tencentpretrain.bin \
                                                                           --layers_num 12
 ```
-Since the special tokens used in original pre-trained XLM-RoBERTa model is different from the ones used in BERT, we need to change the path of  special tokens mapping file in *tencentpretrain/utils/constants.py* from *models/special_tokens_map.json* to *models/xlmroberta_special_tokens_map.json*. Then we do further pre-train upon the XLM-RoBERTa-base model:
+Since the special tokens used in original pre-trained XLM-RoBERTa model are different from the ones used in BERT, we need to change the path of special tokens mapping file in *tencentpretrain/utils/constants.py* from *models/special_tokens_map.json* to *models/xlmroberta_special_tokens_map.json*. Then we do further pre-train upon the XLM-RoBERTa-base model:
 ```
 python3 preprocess.py --corpus_path corpora/book_review.txt \
                       --spm_model_path models/xlmroberta_spm.model --tokenizer xlmroberta \
@@ -311,7 +311,7 @@ Compared with commonly used BERT and RoBERTa models, original XLM-RoBERTa uses d
 ## Prefix LM
 The example of using prefix LM for pre-training (which is used in UniLM):
 ```
-python3 preprocess.py --corpus_path corpora/csl_title_abstract.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/csl_abstract_title.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor prefixlm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
@@ -321,7 +321,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --data_processor prefixlm \
                     --embedding word pos seg --encoder transformer --mask causal_with_prefix --target lm --tie_weights
 ```
-[*csl_title_abstract.txt*](https://share.weiyun.com/LwuQwWVl) is a Chinese scientific literature corpus. The title and abstract sequences are separated by \t , which is the corpus format of *--data_processor prefixlm* . We can pre-train prefix LM model through *--mask causal_with_prefix* and *--target prefixlm*. Notice that the model use the segment information to determine which part is prefix. Therefore we have to use *--embedding word pos seg*.
+[*csl_abstract_title.txt*](https://share.weiyun.com/ZpGV2V9N) is a Chinese scientific literature corpus. The original data can be found [here](https://github.com/ydli-ai/CSL/blob/master/benchmark/ts/train.tsv). The abstract and title sequences are separated by \t , which is the corpus format of *--data_processor prefixlm* . We can pre-train prefix LM model through *--mask causal_with_prefix* and *--target prefixlm*. Notice that the model uses the segment information to determine which part is prefix. Therefore we have to use *--embedding word pos seg*.
 
 ## RealFormer
 RealFormer proposes to use residual attention to achieve better performance with less pre-training budget. The example of using RealFormer for pre-training:
@@ -385,7 +385,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 
 The example of using machine translation for pre-training (the objective is the same with CoVe but the Transformer encoder and decoder are used):
 ```
-python3 preprocess.py --corpus_path corpora/iwslt_15_zh_en.tsv \
+python3 preprocess.py --corpus_path corpora/news-commentary-v13-zh-en.txt \
                       --vocab_path models/google_zh_vocab.txt --tgt_vocab_path models/google_uncased_en_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 64 --tgt_seq_length 64 \
                       --data_processor mt
@@ -400,7 +400,7 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --encoder transformer --mask fully_visible --decoder transformer \
                     --target lm
 ```
-[*iwslt_15_zh_en.tsv*](https://share.weiyun.com/Jv8Hd5dM) is a Chinese-English parallel corpus. The source and target sequences are separated by \t , which is the corpus format of *--data_processor mt* . The pre-trained encoder can be used for downstream tasks.
+[*news-commentary-v13-zh-en.txt*](https://share.weiyun.com/5rMwRhDi) is a Chinese-English parallel corpus (See pretraining data section for more information). The source and target sequences are separated by \t , which is the corpus format of *--data_processor mt* . The pre-trained encoder can be used for downstream tasks.
 
 The example of using Transformer encoder and classification (CLS) target for pre-training:
 ```
