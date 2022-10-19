@@ -1,4 +1,4 @@
-Currently, TencentPretrain supports the many downstream tasks, including text classification, pair classification, document-based question answering, sequence labeling, machine reading comprehension, etc. The options used for downstream task (specified by configuration file or command line) should be coincident with the pre-trained model. The pre-trained models used in this section can be found in [Modelzoo](https://github.com/Tencent/TencentPretrain/wiki/Modelzoo).
+TencentPretrain supports the many downstream tasks, including text classification, pair classification, document-based question answering, sequence labeling, machine reading comprehension, etc. The options used for downstream task (specified by configuration file or command line) should be coincident with the pre-trained model. The pre-trained models used in this section can be found in [Modelzoo](https://github.com/Tencent/TencentPretrain/wiki/Modelzoo). The datasets used in this section can be found in [Downstream datasets](https://github.com/Tencent/TencentPretrain/wiki/Downstream-datasets)
 
 ## Classification
 run_classifier.py adds two feedforward layers upon encoder layer.
@@ -121,7 +121,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
 
 The example of using ELMo for classification:
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/chnsenticorp_elmo_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/birnn_config.json \
                                    --train_path datasets/book_review/train.tsv \
@@ -180,9 +180,9 @@ python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpu
 We use grid search to find optimal batch size, learning rate, and the number of epochs.
 
 TencentPretrain supports distillation for classification tasks. <br>
-First of all, we train a teacher model. We fine-tune upon a Chinese BERT-large model (provided in model zoo):
+First of all, we train a teacher model. We fine-tune upon a Chinese RoBERTa-WWM-large model (provided in model zoo):
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/large_config.json \
                                    --output_model_path models/teacher_classifier_model.bin \
@@ -228,35 +228,35 @@ python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_mode
                                    --use_adv --adv_type fgm
 ```
 
-TencentPretrain supports to finetune siamese network on classification dataset. The two networks process two pieces of text respectively and their outputs are put together to predict the label of text pair. The example of using siamese network with Transformer encoder on [ChineseTextualInference](https://share.weiyun.com/6wC1kbcq) dataset:
+TencentPretrain supports to finetune siamese network on classification dataset. The two networks process two pieces of text respectively and their outputs are put together to predict the label of text pair. The example of using siamese network with Transformer encoder on [OCNLI](https://share.weiyun.com/3DlKxB3q) dataset:
 ```
 python3 finetune/run_classifier_siamese.py --pretrained_model_path models/google_zh_model.bin \
                                            --vocab_path models/google_zh_vocab.txt \
                                            --config_path models/sbert/base_config.json \
-                                           --train_path datasets/ChineseTextualInference/train.tsv \
-                                           --dev_path datasets/ChineseTextualInference/dev.tsv \
+                                           --train_path datasets/ocnli/train_50k.tsv \
+                                           --dev_path datasets/ocnli/dev.tsv \
                                            --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_siamese_infer.py --load_model_path models/finetuned_model.bin \
                                                   --vocab_path models/google_zh_vocab.txt \
                                                   --config_path models/sbert/base_config.json \
-                                                  --test_path datasets/ChineseTextualInference/dev.tsv \
-                                                  --prediction_path datasets/ChineseTextualInference/prediction.tsv \
+                                                  --test_path datasets/ocnli/test_nolabel.tsv \
+                                                  --prediction_path datasets/ocnli/prediction.tsv \
                                                   --labels_num 3
 ```
-The example of using siamese network with LSTM encoder on ChineseTextualInference dataset:
+The example of using siamese network with LSTM encoder on OCNLI dataset:
 ```
 python3 finetune/run_classifier_siamese.py --vocab_path models/google_zh_vocab.txt \
                                            --config_path models/sbert/lstm_config.json \
-                                           --train_path datasets/ChineseTextualInference/train.tsv \
-                                           --dev_path datasets/ChineseTextualInference/dev.tsv \
+                                           --train_path datasets/ocnli/train_50k.tsv \
+                                           --dev_path datasets/ocnli/dev.tsv \
                                            --learning_rate 1e-4 --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_siamese_infer.py --load_model_path models/finetuned_model.bin \
                                                   --vocab_path models/google_zh_vocab.txt \
                                                   --config_path models/sbert/lstm_config.json \
-                                                  --test_path datasets/ChineseTextualInference/dev.tsv \
-                                                  --prediction_path datasets/ChineseTextualInference/prediction.tsv \
+                                                  --test_path datasets/ocnli/test_nolabel.tsv \
+                                                  --prediction_path datasets/ocnli/prediction.tsv \
                                                   --labels_num 3
 ```
 
@@ -442,7 +442,7 @@ python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin 
 
 The example of using ELMo for NER:
 ```
-python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin-500000 \
+python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
                             --vocab_path models/google_zh_vocab.txt \
                             --config_path models/birnn_config.json \
                             --train_path datasets/msra_ner/train.tsv \
@@ -461,7 +461,7 @@ python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin 
 
 We can use *--crf_target* to denote to use CRF in sequence labeling downstream task. Notice that *--crf_target* doesn't support multi-GPU mode:
 ```
-CUDA_VISIBLE_DEVICES=0 python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin-500000 \
+CUDA_VISIBLE_DEVICES=0 python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
                                                    --vocab_path models/google_zh_vocab.txt \
                                                    --config_path models/birnn_config.json \
                                                    --train_path datasets/msra_ner/train.tsv \
@@ -589,23 +589,23 @@ python3 inference/run_chid_infer.py --load_model_path models/finetuned_model.bin
 ```
 
 ## Fine-tuning in a text2text manner
-T5 proposes to use seq2seq model to unify NLU and NLG tasks. run_text2text.py loads a seq2seq model and finetune the model in a text2text manner, i.e.  the input and output are always text strings. The example of using *run_text2text.py* for tnews task:
+T5 proposes to use seq2seq model to unify NLU and NLG tasks. run_text2text.py loads a seq2seq model and finetune the model in a text2text manner, i.e. the input and output are always text strings. The example of using *run_text2text.py* for book review task:
 ```
 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_t5_small_seq512_model.bin \
                                   --vocab_path models/google_zh_with_sentinel_vocab.txt \
                                   --config_path models/t5/small_config.json \
-                                  --train_path datasets/tnews_text2text/train.tsv \
-                                  --dev_path datasets/tnews_text2text/dev.tsv \
+                                  --train_path datasets/book_review_text2text/train.tsv \
+                                  --dev_path datasets/book_review_text2text/dev.tsv \
                                   --learning_rate 3e-4 --epochs_num 3 --batch_size 32 --seq_length 128 --tgt_seq_length 8
 ```
-We download the pre-trained T5 model and finetune upon it. Users can download tnews dataset of text2text format from [here](https://share.weiyun.com/SOaMDCil).
+We download the pre-trained T5 model and finetune upon it. Users can download book review dataset of text2text format from [here](https://share.weiyun.com/aU2qg4BU).
 The example of doing inference:
 ```
 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                          --vocab_path models/google_zh_with_sentinel_vocab.txt \
                                          --config_path models/t5/small_config.json \
-                                         --test_path datasets/tnews_text2text/test_nolabel.tsv \
-                                         --prediction_path datasets/tnews_text2text/prediction.tsv \
+                                         --test_path datasets/book_review_text2text/test_nolabel.tsv \
+                                         --prediction_path datasets/book_review_text2text/prediction.tsv \
                                          --seq_length 128 --tgt_seq_length 8
 ```
 
@@ -614,15 +614,15 @@ The example of fine-tuning and doing inference with BART-large:
 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_bart_large_seq512_model.bin \
                                   --vocab_path models/google_zh_vocab.txt \
                                   --config_path models/bart/large_config.json \
-                                  --train_path datasets/tnews_text2text/train.tsv \
-                                  --dev_path datasets/tnews_text2text/dev.tsv \
+                                  --train_path datasets/book_review_text2text/train.tsv \
+                                  --dev_path datasets/book_review_text2text/dev.tsv \
                                   --learning_rate 1e-5 --epochs_num 3 --batch_size 32 --seq_length 128 --tgt_seq_length 8
 
 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                          --vocab_path models/google_zh_vocab.txt \
                                          --config_path models/bart/large_config.json \
-                                         --test_path datasets/tnews_text2text/test_nolabel.tsv \
-                                         --prediction_path datasets/tnews_text2text/prediction.tsv \
+                                         --test_path datasets/book_review_text2text/test_nolabel.tsv \
+                                         --prediction_path datasets/book_review_text2text/prediction.tsv \
                                          --seq_length 128 --tgt_seq_length 8
 ```
 
@@ -631,34 +631,34 @@ The example of fine-tuning and doing inference with PEGASUS-base:
 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_pegasus_base_seq512_model.bin \
                                   --vocab_path models/google_zh_vocab.txt \
                                   --config_path models/pegasus/base_config.json \
-                                  --train_path datasets/tnews_text2text/train.tsv \
-                                  --dev_path datasets/tnews_text2text/dev.tsv \
+                                  --train_path datasets/book_review_text2text/train.tsv \
+                                  --dev_path datasets/book_review_text2text/dev.tsv \
                                   --learning_rate 1e-5 --epochs_num 3 --batch_size 32 --seq_length 128 --tgt_seq_length 8
 
 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                          --vocab_path models/google_zh_vocab.txt \
                                          --config_path models/pegasus/base_config.json \
-                                         --test_path datasets/tnews_text2text/test_nolabel.tsv \
-                                         --prediction_path datasets/tnews_text2text/prediction.tsv \
+                                         --test_path datasets/book_review_text2text/test_nolabel.tsv \
+                                         --prediction_path datasets/book_review_text2text/prediction.tsv \
                                          --seq_length 128 --tgt_seq_length 8
 ```
 
 ## SimCSE
 SimCSE proposes to use dropout to construct positive sample for contrastive learning. The example of using *run_simcse.py* for unsupervised representation learning:
 ```
-python3 finetune/run_simcse.py --pretrained_model_path models/google_zh_model.bin \
-                               --vocab_path models/google_zh_vocab.txt \
+python3 finetune/run_simcse.py --pretrained_model_path models/bert_base_en_uncased_model.bin \
+                               --vocab_path models/google_uncased_en_vocab.txt \
                                --config_path models/bert/base_config.json \
-                               --train_path datasets/Chinese-STS-B/train_unsup.tsv \
-                               --dev_path datasets/Chinese-STS-B/dev.tsv \
+                               --train_path datasets/STS-B/train_unsup.tsv \
+                               --dev_path datasets/STS-B/dev.tsv \
                                --learning_rate 1e-5 --epochs_num 1 --batch_size 64 --seq_length 64 \
                                --pooling first --temperature 0.05 --eval_steps 200
 ```
-We download the pre-trained BERT model and finetune upon it. Users can download Chinese-STS-B dataset from [here](https://share.weiyun.com/xxMN4oZI). The train set consists of unsupervised sentence (*--train_path datasets/Chinses-STS-B/train_unsup.tsv*). The development set contains sentence pair and similarity score (*--dev_path datasets/Chinses-STS-B/dev.tsv*).
+We download the pre-trained English BERT model and finetune upon it. Users can download STS-B dataset in downstream dataset section. The train set consists of unsupervised sentence (*--train_path datasets/STS-B/train_unsup.tsv*). The development set contains sentence pair and similarity score (*--dev_path datasets/STS-B/dev.tsv*).
 The example of extracting features with the model finetuned by SimCSE: 
 ```
 python3 scripts/extract_features.py --load_model_path models/finetuned_model.bin \
-                                    --vocab_path models/google_zh_vocab.txt \
+                                    --vocab_path models/google_uncased_en_vocab.txt \
                                     --config_path models/bert/base_config.json \
                                     --test_path datasets/tencent_profile.txt \
                                     --prediction_path features.pt \
