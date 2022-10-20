@@ -299,7 +299,7 @@ python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path mod
                       --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/rnn_config.json \
+                    --config_path models/rnn/lstm_config.json \
                     --output_model_path models/cluecorpussmall_lstm_lm_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 500000 --save_checkpoint_steps 100000 \
@@ -309,7 +309,7 @@ Then we remove the training step suffix of pre-trained model and fine-tune it on
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/rnn_config.json \
+                                   --config_path models/rnn/lstm_config.json \
                                    --train_path datasets/book_review/train.tsv \
                                    --dev_path datasets/book_review/dev.tsv \
                                    --test_path datasets/book_review/test.tsv \
@@ -318,7 +318,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
-                                          --config_path models/rnn_config.json \
+                                          --config_path models/rnn/lstm_config.json \
                                           --test_path datasets/book_review/test_nolabel.tsv \
                                           --prediction_path datasets/book_review/prediction.tsv \
                                           --pooling mean --labels_num 2
@@ -332,7 +332,7 @@ python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path mod
                       --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor bilm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/birnn_config.json \
+                    --config_path models/rnn/bilstm_config.json \
                     --output_model_path models/cluecorpussmall_elmo_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 500000 --save_checkpoint_steps 100000 \
@@ -345,7 +345,7 @@ python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
-                    --config_path models/birnn_config.json \
+                    --config_path models/rnn/bilstm_config.json \
                     --output_model_path models/book_review_elmo_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 \
@@ -355,7 +355,7 @@ mv models/book_review_elmo_model.bin-5000 models/book_review_elmo_model.bin
 
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_elmo_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/birnn_config.json \
+                                   --config_path models/rnn/bilstm_config.json \
                                    --train_path datasets/book_review/train.tsv \
                                    --dev_path datasets/book_review/dev.tsv \
                                    --test_path datasets/book_review/test.tsv \
@@ -364,7 +364,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/book_review_el
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
-                                          --config_path models/birnn_config.json \
+                                          --config_path models/rnn/bilstm_config.json \
                                           --test_path datasets/book_review/test_nolabel.tsv \
                                           --prediction_path datasets/book_review/prediction.tsv \
                                           --seq_length 192 --pooling max --labels_num 2
@@ -375,7 +375,7 @@ The example of fine-tuning GatedCNN on classification dataset:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/gatedcnn_9_config.json \
+                                   --config_path models/cnn/gatedcnn_9_config.json \
                                    --train_path datasets/book_review/train.tsv \
                                    --dev_path datasets/book_review/dev.tsv \
                                    --test_path datasets/book_review/test.tsv \
@@ -384,7 +384,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
-                                          --config_path models/gatedcnn_9_config.json \
+                                          --config_path models/cnn/gatedcnn_9_config.json \
                                           --test_path datasets/book_review/test_nolabel.tsv \
                                           --prediction_path datasets/book_review/prediction.tsv \
                                           --pooling mean --labels_num 2
@@ -395,7 +395,7 @@ python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path mod
                       --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/gatedcnn_9_config.json \
+                    --config_path models/cnn/gatedcnn_9_config.json \
                     --output_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 500000 --save_checkpoint_steps 100000 --report_steps 100 \
@@ -430,7 +430,7 @@ The example of using [LSTM language model](https://share.weiyun.com/poDHsFRu) to
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
-                               --config_path models/rnn_config.json \
+                               --config_path models/rnn/lstm_config.json \
                                --test_path beginning.txt --prediction_path generated_text.txt \
                                --seq_length 128
 ```
@@ -439,7 +439,7 @@ The example of using [GatedCNN language model](https://share.weiyun.com/82xnmi9l
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
-                               --config_path models/gatedcnn_9_config.json \
+                               --config_path models/cnn/gatedcnn_9_config.json \
                                --test_path beginning.txt --prediction_path generated_text.txt \
                                --seq_length 128
 ```
