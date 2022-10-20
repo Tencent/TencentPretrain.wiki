@@ -195,7 +195,7 @@ python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/
                       --dataset_path dataset.pt --processes_num 8 --data_processor bilm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt  \
-                    --config_path models/birnn_config.json \
+                    --config_path models/rnn/bilstm_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 5e-4 \
                     --data_processor bilm \
@@ -346,14 +346,14 @@ python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/rnn_config.json \
+                    --config_path models/rnn/lstm_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 20000 --save_checkpoint_steps 5000 --learning_rate 1e-3 \
                     --data_processor lm \
                     --embedding word --remove_embedding_layernorm --encoder lstm --target lm
 ```
-We use the *models/rnn_config.json* as configuration file.
+We use the *models/rnn/lstm_config.json* as configuration file.
 
 The example of using GRU encoder and LM target for pre-training:
 ```
@@ -361,7 +361,7 @@ python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/rnn_config.json \
+                    --config_path models/rnn/gru_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-3 \
                     --total_steps 20000 --save_checkpoint_steps 5000 \
@@ -375,7 +375,7 @@ python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/gatedcnn_9_config.json \
+                    --config_path models/cnn/gatedcnn_9_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --total_steps 20000 --save_checkpoint_steps 5000 \
@@ -435,7 +435,7 @@ python3 preprocess.py --corpus_path corpora/book_review_cls.txt --vocab_path mod
                       --dataset_path dataset.pt --processes_num 8 --data_processor cls
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/rnn_config.json \
+                    --config_path models/rnn/lstm_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 2000 --save_checkpoint_steps 1000 --learning_rate 1e-3 \
