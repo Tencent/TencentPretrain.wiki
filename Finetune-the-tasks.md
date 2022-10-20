@@ -104,7 +104,7 @@ The example of using LSTM for classification:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/rnn_config.json \
+                                   --config_path models/rnn/lstm_config.json \
                                    --train_path datasets/book_review/train.tsv \
                                    --dev_path datasets/book_review/dev.tsv \
                                    --test_path datasets/book_review/test.tsv \
@@ -113,7 +113,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
-                                          --config_path models/rnn_config.json \
+                                          --config_path models/rnn/lstm_config.json \
                                           --test_path datasets/book_review/test_nolabel.tsv \
                                           --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2 --pooling mean
@@ -123,7 +123,7 @@ The example of using ELMo for classification:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/birnn_config.json \
+                                   --config_path models/rnn/bilstm_config.json \
                                    --train_path datasets/book_review/train.tsv \
                                    --dev_path datasets/book_review/dev.tsv \
                                    --test_path datasets/book_review/test.tsv \
@@ -132,7 +132,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
-                                          --config_path models/birnn_config.json \
+                                          --config_path models/rnn/bilstm_config.json \
                                           --test_path datasets/book_review/test_nolabel.tsv \
                                           --prediction_path datasets/book_review/prediction.tsv \
                                           --seq_length 192 --labels_num 2 \
@@ -143,7 +143,7 @@ The example of using GatedCNN for classification:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/gatedcnn_9_config.json \
+                                   --config_path models/cnn/gatedcnn_9_config.json \
                                    --train_path datasets/book_review/train.tsv \
                                    --dev_path datasets/book_review/dev.tsv \
                                    --test_path datasets/book_review/test.tsv \
@@ -152,7 +152,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
-                                          --config_path models/gatedcnn_9_config.json \
+                                          --config_path models/cnn/gatedcnn_9_config.json \
                                           --test_path datasets/book_review/test_nolabel.tsv \
                                           --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2 --pooling mean
@@ -444,7 +444,7 @@ The example of using ELMo for NER:
 ```
 python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
                             --vocab_path models/google_zh_vocab.txt \
-                            --config_path models/birnn_config.json \
+                            --config_path models/rnn/bilstm_config.json \
                             --train_path datasets/msra_ner/train.tsv \
                             --dev_path datasets/msra_ner/dev.tsv \
                             --test_path datasets/msra_ner/test.tsv \
@@ -453,7 +453,7 @@ python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_
 
 python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/birnn_config.json \
+                                   --config_path models/rnn/bilstm_config.json \
                                    --test_path datasets/msra_ner/test_nolabel.tsv \
                                    --prediction_path datasets/msra_ner/prediction.tsv \
                                    --label2id_path datasets/msra_ner/label2id.json
@@ -463,7 +463,7 @@ We can use *--crf_target* to denote to use CRF in sequence labeling downstream t
 ```
 CUDA_VISIBLE_DEVICES=0 python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
                                                    --vocab_path models/google_zh_vocab.txt \
-                                                   --config_path models/birnn_config.json \
+                                                   --config_path models/rnn/bilstm_config.json \
                                                    --train_path datasets/msra_ner/train.tsv \
                                                    --dev_path datasets/msra_ner/dev.tsv \
                                                    --test_path datasets/msra_ner/test.tsv \
@@ -473,7 +473,7 @@ CUDA_VISIBLE_DEVICES=0 python3 finetune/run_ner.py --pretrained_model_path model
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin \
                                                           --vocab_path models/google_zh_vocab.txt \
-                                                          --config_path models/birnn_config.json \
+                                                          --config_path models/rnn/bilstm_config.json \
                                                           --test_path datasets/msra_ner/test_nolabel.tsv \
                                                           --prediction_path datasets/msra_ner/prediction.tsv \
                                                           --label2id_path datasets/msra_ner/label2id.json \
