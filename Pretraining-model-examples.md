@@ -249,7 +249,7 @@ The corpus format of T5-v1_1 is identical with T5. *--feed_forward* denotes the 
 ## PEGASUS
 PEGASUS proposes to use GSG (gap sentence generation) pre-training target. GSG target aims to predict the sentences extracted from the document, which is beneficial to text summarization task. The example of using PEGASUS for pre-training:
 ```
-python3  preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
+python3  preprocess.py --corpus_path corpora/CLUECorpusSmall_bert_sampled.txt --vocab_path models/google_zh_vocab.txt \
                        --dataset_path dataset.pt --processes_num 8 --seq_length 512 --tgt_seq_length 256 \
                        --dup_factor 1 --data_processor gsg --sentence_selection_strategy lead
 
@@ -268,7 +268,7 @@ The corpus format of PEGASUS is identical with BERT. In pre-processing stage, *-
 ## BART
 BART proposes to use seq2seq model reconstruct the corrupted document. The encoder handles the corrupted document and the decoder reconstruct it. BART explores different corruption strategies and recommends to use the combination of sentence permutation and text infilling (using a single MASK token to mask consecutive tokens). The example of using BART for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_bert_sampled.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 512 --data_processor bart
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
@@ -400,7 +400,7 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --encoder transformer --mask fully_visible --decoder transformer \
                     --target lm
 ```
-[*news-commentary-v13-zh-en.txt*](https://share.weiyun.com/5rMwRhDi) is a Chinese-English parallel corpus (See pretraining data section for more information). The source and target sequences are separated by \t , which is the corpus format of *--data_processor mt* . The pre-trained encoder can be used for downstream tasks.
+*news-commentary-v13-zh-en.txt* is a Chinese-English parallel corpus (See pretraining data section for more information). The source and target sequences are separated by \t , which is the corpus format of *--data_processor mt* . The pre-trained encoder can be used for downstream tasks.
 
 The example of using Transformer encoder and classification (CLS) target for pre-training:
 ```
