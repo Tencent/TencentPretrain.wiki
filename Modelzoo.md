@@ -440,11 +440,11 @@ The link and detailed description of different pre-trained weights:
 [t5-v1_1_small]:https://share.weiyun.com/647o1Mnk
 [t5-v1_1_base]:https://share.weiyun.com/naTFuL9L
 
-[pegasus_base]:https://share.weiyun.com/Rp5D5R1i
-[pegasus_large]:https://share.weiyun.com/8iheOLtP
+[pegasus_base]:https://share.weiyun.com/F1Zgk3Jb
+[pegasus_large]:https://share.weiyun.com/Pp4tEGYd
 
-[bart_base]:https://share.weiyun.com/i4fzuyfK
-[bart_large]:https://share.weiyun.com/3zN8Cmwp
+[bart_base]:https://share.weiyun.com/RmksZCxQ
+[bart_large]:https://share.weiyun.com/59QMxio1
 
 [roberta_jd_full_classification]:https://share.weiyun.com/YcGcMyze
 [roberta_jd_binary_classification]:https://share.weiyun.com/YtDp50BM
