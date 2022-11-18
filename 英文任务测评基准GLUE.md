@@ -205,30 +205,30 @@ python3 finetune/run_classifier.py --pretrained_model_path models/bert_base_en_u
                                    --vocab_path models/google_uncased_en_vocab.txt \
                                    --config_path models/bert/base_config.json \
                                    --train_path datasets/MNLI/train.tsv \
-                                   --dev_path datasets/MNLI/dev_m.tsv \
+                                   --dev_path datasets/MNLI/dev_matched.tsv \
                                    --output_model_path models/mnli_classifier_model.bin \
                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/mnli_classifier_model.bin \
                                           --vocab_path models/google_uncased_en_vocab.txt \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/MNLI/test_nolabel_m.tsv \
-                                          --prediction_path datasets/MNLI/prediction_m.tsv \
+                                          --test_path datasets/MNLI/test_nolabel_matched.tsv \
+                                          --prediction_path datasets/MNLI/prediction_matched.tsv \
                                           --seq_length 128 --labels_num 3
 
 python3 finetune/run_classifier.py --pretrained_model_path models/bert_base_en_uncased_model.bin \
                                    --vocab_path models/google_uncased_en_vocab.txt \
                                    --config_path models/bert/base_config.json \
                                    --train_path datasets/MNLI/train.tsv \
-                                   --dev_path datasets/MNLI/dev_mm.tsv \
+                                   --dev_path datasets/MNLI/dev_mismatched.tsv \
                                    --output_model_path models/mnli_classifier_model.bin \
                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/mnli_classifier_model.bin \
                                           --vocab_path models/google_uncased_en_vocab.txt \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/MNLI/test_nolabel_mm.tsv \
-                                          --prediction_path datasets/MNLI/prediction_mm.tsv \
+                                          --test_path datasets/MNLI/test_nolabel_mismatched.tsv \
+                                          --prediction_path datasets/MNLI/prediction_mismatched.tsv \
                                           --seq_length 128 --labels_num 3
 ```
 利用English RoBERTa-Large在MNLI-m和MNLI-mm做微调和预测示例：
@@ -239,7 +239,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_large_
                                    --tokenizer bpe \
                                    --config_path models/xlm-roberta/large_config.json \
                                    --train_path datasets/MNLI/train.tsv \
-                                   --dev_path datasets/MNLI/dev_m.tsv \
+                                   --dev_path datasets/MNLI/dev_matched.tsv \
                                    --output_model_path models/mnli_classifier_model.bin \
                                    --epochs_num 3 --batch_size 32
 
@@ -248,8 +248,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/mnli_classifi
                                           --merges_path models/huggingface_gpt2_merges.txt \
                                           --tokenizer bpe \
                                           --config_path models/xlm-roberta/large_config.json \
-                                          --test_path datasets/MNLI/test_nolabel_m.tsv \
-                                          --prediction_path datasets/MNLI/prediction_m.tsv \
+                                          --test_path datasets/MNLI/test_nolabel_matched.tsv \
+                                          --prediction_path datasets/MNLI/prediction_matched.tsv \
                                           --seq_length 128 --labels_num 3
 
 python3 finetune/run_classifier.py --pretrained_model_path models/roberta_large_en_model.bin \
@@ -258,7 +258,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_large_
                                    --tokenizer bpe \
                                    --config_path models/xlm-roberta/large_config.json \
                                    --train_path datasets/MNLI/train.tsv \
-                                   --dev_path datasets/MNLI/dev_mm.tsv \
+                                   --dev_path datasets/MNLI/dev_mismatched.tsv \
                                    --output_model_path models/mnli_classifier_model.bin \
                                    --epochs_num 3 --batch_size 32
 
@@ -267,8 +267,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/mnli_classifi
                                           --merges_path models/huggingface_gpt2_merges.txt \
                                           --tokenizer bpe \
                                           --config_path models/xlm-roberta/large_config.json \
-                                          --test_path datasets/MNLI/test_nolabel_mm.tsv \
-                                          --prediction_path datasets/MNLI/prediction_mm.tsv \
+                                          --test_path datasets/MNLI/test_nolabel_mismatched.tsv \
+                                          --prediction_path datasets/MNLI/prediction_mismatched.tsv \
                                           --seq_length 128 --labels_num 3
 ```
 RoBERTa论文中指出，MRPC、RTE和STS-B任务使用在MNLI-m上微调过的模型上进行微调，可以取得更好的效果，我们沿用了这一设定。
