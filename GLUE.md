@@ -204,10 +204,10 @@ python3 finetune/run_classifier.py --pretrained_model_path models/bert_base_en_u
                                    --config_path models/bert/base_config.json \
                                    --train_path datasets/MNLI/train.tsv \
                                    --dev_path datasets/MNLI/dev_m.tsv \
-                                   --output_model_path models/mnli-m_classifier_model.bin \
+                                   --output_model_path models/mnli_classifier_model.bin \
                                    --epochs_num 3 --batch_size 32
 
-python3 inference/run_classifier_infer.py --load_model_path models/mnli-m_classifier_model.bin \
+python3 inference/run_classifier_infer.py --load_model_path models/mnli_classifier_model.bin \
                                           --vocab_path models/google_uncased_en_vocab.txt \
                                           --config_path models/bert/base_config.json \
                                           --test_path datasets/MNLI/test_nolabel_m.tsv \
@@ -219,10 +219,10 @@ python3 finetune/run_classifier.py --pretrained_model_path models/bert_base_en_u
                                    --config_path models/bert/base_config.json \
                                    --train_path datasets/MNLI/train.tsv \
                                    --dev_path datasets/MNLI/dev_mm.tsv \
-                                   --output_model_path models/mnli-mm_classifier_model.bin \
+                                   --output_model_path models/mnli_classifier_model.bin \
                                    --epochs_num 3 --batch_size 32
 
-python3 inference/run_classifier_infer.py --load_model_path models/mnli-mm_classifier_model.bin \
+python3 inference/run_classifier_infer.py --load_model_path models/mnli_classifier_model.bin \
                                           --vocab_path models/google_uncased_en_vocab.txt \
                                           --config_path models/bert/base_config.json \
                                           --test_path datasets/MNLI/test_nolabel_mm.tsv \
@@ -238,10 +238,10 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_large_
                                    --config_path models/xlm-roberta/large_config.json \
                                    --train_path datasets/MNLI/train.tsv \
                                    --dev_path datasets/MNLI/dev_m.tsv \
-                                   --output_model_path models/mnli-m_classifier_model.bin \
+                                   --output_model_path models/mnli_classifier_model.bin \
                                    --epochs_num 3 --batch_size 32
 
-python3 inference/run_classifier_infer.py --load_model_path models/mnli-m_classifier_model.bin \
+python3 inference/run_classifier_infer.py --load_model_path models/mnli_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
                                           --merges_path models/huggingface_gpt2_merges.txt \
                                           --tokenizer bpe \
@@ -257,10 +257,10 @@ python3 finetune/run_classifier.py --pretrained_model_path models/roberta_large_
                                    --config_path models/xlm-roberta/large_config.json \
                                    --train_path datasets/MNLI/train.tsv \
                                    --dev_path datasets/MNLI/dev_mm.tsv \
-                                   --output_model_path models/mnli-mm_classifier_model.bin \
+                                   --output_model_path models/mnli_classifier_model.bin \
                                    --epochs_num 3 --batch_size 32
 
-python3 inference/run_classifier_infer.py --load_model_path models/mnli-mm_classifier_model.bin \
+python3 inference/run_classifier_infer.py --load_model_path models/mnli_classifier_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
                                           --merges_path models/huggingface_gpt2_merges.txt \
                                           --tokenizer bpe \
@@ -273,11 +273,11 @@ It is pointed out in RoBERTa that better results can be achieved for MRPC, RTE, 
 Since MRPC, RTE, STS-B have different targets with MNLI, we remove the target layer of MNLI model before using it.
 ```
 import torch
-input_model = torch.load("models/mnli-m_classifier_model.bin", map_location="cpu")
+input_model = torch.load("models/mnli_classifier_model.bin", map_location="cpu")
 for key in list(input_model.keys()):
     if "output_layer_2" in key:
         del input_model[key]
-torch.save(input_model, "models/mnli-m_classifier_delete_target_model.bin")
+torch.save(input_model, "models/mnli_classifier_delete_target_model.bin")
 ```
 ### MRPC
 The example of fine-tuning and doing inference on MRPC dataset with English BERT-Base-uncased:
@@ -299,7 +299,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/mrpc_classifi
 ```
 The example of fine-tuning and doing inference on MRPC dataset with English RoBERTa-Large fine-tuned on MNLI-m:
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/mnli-m_classifier_delete_target_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/mnli_classifier_delete_target_model.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
                                    --merges_path models/huggingface_gpt2_merges.txt \
                                    --tokenizer bpe \
@@ -338,7 +338,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/rte_classifie
 ```
 The example of fine-tuning and doing inference on RTE dataset with English RoBERTa-Large fine-tuned on MNLI-m:
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/mnli-m_classifier_delete_target_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/mnli_classifier_delete_target_model.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
                                    --merges_path models/huggingface_gpt2_merges.txt \
                                    --tokenizer bpe \
@@ -377,7 +377,7 @@ python3 inference/run_regression_infer.py --load_model_path models/sts-b_regress
 ```
 The example of fine-tuning and doing inference on STS-B dataset with English RoBERTa-Large fine-tuned on MNLI-m:
 ```
-python3 finetune/run_regression.py --pretrained_model_path models/mnli-m_classifier_delete_target_model.bin \
+python3 finetune/run_regression.py --pretrained_model_path models/mnli_classifier_delete_target_model.bin \
                                    --vocab_path models/huggingface_gpt2_vocab.txt \
                                    --merges_path models/huggingface_gpt2_merges.txt \
                                    --tokenizer bpe \
