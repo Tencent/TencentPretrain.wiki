@@ -8,7 +8,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/bert_base_en_u
                                    --train_path datasets/CoLA/train.tsv \
                                    --dev_path datasets/CoLA/dev.tsv \
                                    --output_model_path models/cola_classifier_model.bin \
-                                   --epochs_num 3 --batch_size 32
+                                   --epochs_num 5 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/cola_classifier_model.bin \
                                           --vocab_path models/google_uncased_en_vocab.txt \
@@ -368,7 +368,7 @@ python3 finetune/run_regression.py --pretrained_model_path models/bert_base_en_u
                                    --train_path datasets/STS-B/train.tsv \
                                    --dev_path datasets/STS-B/dev.tsv \
                                    --output_model_path models/sts-b_regression_model.bin \
-                                   --epochs_num 3 --batch_size 32
+                                   --epochs_num 5 --batch_size 32
 
 python3 inference/run_regression_infer.py --load_model_path models/sts-b_regression_model.bin \
                                           --vocab_path models/google_uncased_en_vocab.txt \
@@ -387,7 +387,7 @@ python3 finetune/run_regression.py --pretrained_model_path models/mnli_classifie
                                    --train_path datasets/STS-B/train.tsv \
                                    --dev_path datasets/STS-B/dev.tsv \
                                    --output_model_path models/sts-b_regression_model.bin \
-                                   --epochs_num 3 --batch_size 32
+                                   --epochs_num 5 --batch_size 32
 
 python3 inference/run_regression_infer.py --load_model_path models/sts-b_regression_model.bin \
                                           --vocab_path models/huggingface_gpt2_vocab.txt \
