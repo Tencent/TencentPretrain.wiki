@@ -11,5 +11,5 @@
 * For the pre-training with whole word masking you will need word segmentation tool such as [jieba](https://github.com/fxsjy/jieba)
 * For the use of CRF in sequence labeling downstream task you will need [pytorch-crf](https://github.com/kmkurn/pytorch-crf)
 * For the gigantic model training you will need [DeepSpeed](https://github.com/microsoft/DeepSpeed)
-* For the vision model training you will need torchvision
+* For the vision model training you will need torchvision >= 0.9.0 (torch >= 1.8.0)
 * For the audio model training you will need torchaudio
