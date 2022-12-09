@@ -385,6 +385,16 @@ The link and detailed description of different pre-trained weights:
 | [**English RoBERTa-Base**][roberta_base_en] | Configuration file: *models/xlm-roberta/base_config.json* <br> Vocabulary: *models/huggingface_gpt2_vocab.txt models/huggingface_gpt2_merges.txt* <br> Tokenizer: BPETokenizer | https://huggingface.co/roberta-base |
 | [**English RoBERTa-Large**][roberta_large_en] | Configuration file: *models/xlm-roberta/large_config.json* <br> Vocabulary: *models/huggingface_gpt2_vocab.txt models/huggingface_gpt2_merges.txt* <br> Tokenizer: BPETokenizer | https://huggingface.co/roberta-large |
 
+## ViT Pre-trained Weights from Google
+
+|           Model link           |       Description        |           Description link          |
+| :-----------------------:| :-----------------------:| :-----------------------:|
+| [**ViT-base-patch32-224-in21k**][vit_base_patch32_224] | Configuration file: *models/vit/base-32-224_config.json* <br> Tokenizer: VirtualTokenizer | https://huggingface.co/google/vit-base-patch32-224-in21k |
+| [**ViT-base-patch16-224-in21k**][vit_base_patch16_224] | Configuration file: *models/vit/base-16-224_config.json* <br> Tokenizer: VirtualTokenizer | https://huggingface.co/google/vit-base-patch16-224-in21k |
+| [**ViT-large-patch32-224-in21k**][vit_large_patch32_224] | Configuration file: *models/vit/large-32-224_config.json* <br> Tokenizer: VirtualTokenizer | https://huggingface.co/google/vit-large-patch32-224-in21k |
+| [**ViT-large-patch16-224-in21k**][vit_large_patch16_224] | Configuration file: *models/vit/large-16-224_config.json* <br> Tokenizer: VirtualTokenizer | https://huggingface.co/google/vit-large-patch16-224-in21k |
+| [**ViT-huge-patch14-224-in21k**][vit_huge_patch14_224] | Configuration file: *models/vit/huge-14-224_config.json* <br> Tokenizer: VirtualTokenizer | https://huggingface.co/google/vit-huge-patch14-224-in21k |
+
 
 [2_128]:https://share.weiyun.com/xi3wuxKF
 [2_256]:https://share.weiyun.com/Rj9TQJc9
@@ -481,3 +491,9 @@ The link and detailed description of different pre-trained weights:
 [bert_large_wwm_en_cased]:https://share.weiyun.com/GCQDbY9a
 [roberta_base_en]:https://share.weiyun.com/M8d6Nd2q
 [roberta_large_en]:https://share.weiyun.com/BJYDRi7J
+
+[vit_base_patch32_224]:https://share.weiyun.com/sI3tu7sh
+[vit_base_patch16_224]:https://share.weiyun.com/B4LFdb4U
+[vit_large_patch32_224]:https://share.weiyun.com/D9ArPeNf
+[vit_large_patch16_224]:https://share.weiyun.com/qKhz3LVU
+[vit_huge_patch14_224]:https://share.weiyun.com/txMLqgI5
