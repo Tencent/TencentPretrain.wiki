@@ -50,7 +50,7 @@ python3 inference/run_image_classifier_infer.py --load_model_path models/image_c
                                                 --tokenizer virtual \
                                                 --config_path models/vit/base-16-224_config.json \
                                                 --test_path datasets/cifar100/test.tsv \
-                                                --prediction_path datasets/cifar10/prediction.tsv \
+                                                --prediction_path datasets/cifar100/prediction.tsv \
                                                 --labels_num 100
 ```
 
