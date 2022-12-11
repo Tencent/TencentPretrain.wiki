@@ -1,4 +1,4 @@
-以下是[GLUE任务](https://gluebenchmark.com/)解决方案的简要介绍。本章节主要关注单模型。可以在[这里](https://github.com/Tencent/TencentPretrain/wiki/Modelzoo#english-pre-trained-weights-from-other-organizations)找到下面使用的预训练模型。
+以下是[GLUE任务](https://gluebenchmark.com/)解决方案的简要介绍。本章节主要关注单模型。可以在[这里](https://github.com/Tencent/TencentPretrain/wiki/预训练模型仓库#其他机构英文预训练模型)找到下面使用的预训练模型。
 ### CoLA
 利用English BERT-Base-uncased在CoLA数据集上做微调和预测示例：
 ```
