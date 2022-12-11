@@ -22,6 +22,7 @@
     + [SMP2019-ECISA](https://github.com/Tencent/TencentPretrain/wiki/SMP2019-ECISA)
     + [CCF-BDCI2021-Corrupted_Short_Message_Reconstruction](https://github.com/Tencent/TencentPretrain/wiki/CCF-BDCI2021-Corrupted_Short_Message_Reconstruction)
     + [GLUE](https://github.com/Tencent/TencentPretrain/wiki/GLUE)
+    + [Vision-benchmark](https://github.com/Tencent/TencentPretrain/wiki/Vision-benchmark)
   - [Citation](https://github.com/Tencent/TencentPretrain/wiki/Citation)
 + [主页](https://github.com/Tencent/TencentPretrain/wiki/主页)
   - [项目特色](https://github.com/Tencent/TencentPretrain/wiki/项目特色)
@@ -47,4 +48,5 @@
     + [SMP2019-ECISA](https://github.com/Tencent/TencentPretrain/wiki/SMP2019中文隐式情感分析评测)
     + [CCF-BDCI2021-面向黑灰产治理的恶意短信变体字还原](https://github.com/Tencent/TencentPretrain/wiki/CCF-BDCI2021-面向黑灰产治理的恶意短信变体字还原)
     + [英文任务测评基准GLUE](https://github.com/Tencent/TencentPretrain/wiki/英文任务测评基准GLUE)
+    + [视觉任务评测基准](https://github.com/Tencent/TencentPretrain/wiki/视觉任务评测基准)
   - [引用](https://github.com/Tencent/TencentPretrain/wiki/引用)
