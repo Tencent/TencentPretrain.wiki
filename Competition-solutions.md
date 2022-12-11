@@ -11,3 +11,5 @@ TencentPretrain has been used in winning solutions of many competitions. In this
 - Corrupted Short Message Reconstruction, [__CCF-BDCI2021-Corrupted_Short_Message_Reconstruction__](https://github.com/Tencent/TencentPretrain/wiki/CCF-BDCI2021-Corrupted_Short_Message_Reconstruction)
 
 - General Language Understanding Evaluation benchmark, [__GLUE__](https://github.com/Tencent/TencentPretrain/wiki/GLUE)
+
+- Vision benchmark, [__Vision benchmark__](https://github.com/Tencent/TencentPretrain/wiki/Vision-benchmark)
