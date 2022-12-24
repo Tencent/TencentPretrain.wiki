@@ -395,6 +395,15 @@ The link and detailed description of different pre-trained weights:
 | [**ViT-large-patch16-224-in21k**][vit_large_patch16_224] | Configuration file: *models/vit/large-16-224_config.json* <br> Tokenizer: VirtualTokenizer | https://huggingface.co/google/vit-large-patch16-224-in21k |
 | [**ViT-huge-patch14-224-in21k**][vit_huge_patch14_224] | Configuration file: *models/vit/huge-14-224_config.json* <br> Tokenizer: VirtualTokenizer | https://huggingface.co/google/vit-huge-patch14-224-in21k |
 
+## S2T Pre-trained Weights from Facebook
+We need to change the path of special tokens mapping file in *tencentpretrain/utils/constants.py* from *models/special_tokens_map.json* to *models/xlmroberta_special_tokens_map.json*. Sentencepiece is used for tokenization (*--spm_model_path models/sentencepiece.bpe.model --tokenizer bert*).
+
+|           Model link           |       Description        |           Description link          |
+| :-----------------------:| :-----------------------:| :-----------------------:|
+| [**S2T-small-librispeech-asr**][s2t_small_librispeech_asr] | Configuration file: *models/s2t/small_config.json* <br> Tokenizer: BertTokenizer | https://huggingface.co/facebook/s2t-small-librispeech-asr |
+| [**S2T-medium-librispeech-asr**][s2t_medium_librispeech_asr] | Configuration file: *models/s2t/medium_config.json* <br> Tokenizer: BertTokenizer | https://huggingface.co/facebook/s2t-medium-librispeech-asr |
+| [**S2T-large-librispeech-asr**][s2t_large_librispeech_asr] | Configuration file: *models/s2t/large_config.json* <br> Tokenizer: BertTokenizer | https://huggingface.co/facebook/s2t-large-librispeech-asr |
+
 
 [2_128]:https://share.weiyun.com/xi3wuxKF
 [2_256]:https://share.weiyun.com/Rj9TQJc9
@@ -497,3 +506,7 @@ The link and detailed description of different pre-trained weights:
 [vit_large_patch32_224]:https://share.weiyun.com/D9ArPeNf
 [vit_large_patch16_224]:https://share.weiyun.com/qKhz3LVU
 [vit_huge_patch14_224]:https://share.weiyun.com/txMLqgI5
+
+[s2t_small_librispeech_asr]:https://share.weiyun.com/xx1kZEBb
+[s2t_medium_librispeech_asr]:https://share.weiyun.com/R69qZOyT
+[s2t_large_librispeech_asr]:https://share.weiyun.com/csmORphb
