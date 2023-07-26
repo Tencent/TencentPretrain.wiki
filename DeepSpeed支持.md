@@ -133,60 +133,54 @@ deepspeed --hostfile=hostfile.txt finetune/run_classifier_deepspeed.py --pretrai
  ```
 
 ## 推理
-通过 *run_classifier_deepspeed_infer.py* 脚本可以使用DeepSpeed对超大模型在分类任务上进行推理，通过 *--mp_size* 可以指定模型并行的数量，注意到 *--mp_size* 不能超过GPU的数量。
+通过 *run_classifier_deepspeed_infer.py* 脚本可以使用DeepSpeed对超大模型在分类任务上进行推理。
 以Megatron BERT为例
-单机8GPU推理示例：
+单机推理示例：
 ```
-deepspeed finetune/run_classifier_deepspeed_infer.py --load_model_path models/classifier_model/megatron_bert_classifier.bin \
+deepspeed inference/run_classifier_deepspeed_infer.py --load_model_path models/classifier_model/megatron_bert_classifier.bin \
                                                      --vocab_path models/google_zh_vocab.txt \
                                                      --config_path models/megatron/bert_3.9B_config.json \
                                                      --test_path datasets/chnsenticorp/test_nolabel.tsv \
-                                                     --prediction_path prediction.txt --labels_num 2 \
-                                                     --mp_size 8
+                                                     --prediction_path prediction.txt --labels_num 2
 ```
-2机每机8GPU推理示例：
+2机推理示例：
 ```
-deepspeed --hostfile=hostfile.txt finetune/run_classifier_deepspeed_infer.py --load_model_path models/classifier_model/megatron_bert_classifier.bin \
+deepspeed --hostfile=hostfile.txt inference/run_classifier_deepspeed_infer.py --load_model_path models/classifier_model/megatron_bert_classifier.bin \
                                                                              --vocab_path models/google_zh_vocab.txt \
                                                                              --config_path models/megatron/bert_3.9B_config.json \
                                                                              --test_path datasets/chnsenticorp/test_nolabel.tsv \
-                                                                             --prediction_path prediction.txt  --labels_num 2 \
-                                                                             --mp_size 16
+                                                                             --prediction_path prediction.txt  --labels_num 2
 ```
 ## 文本生成
-通过 *generate_lm_deepspeed.py* 脚本可以使用DeepSpeed在超大语言模型上进行文本生成，给定文本开头，模型根据开头续写，通过 *--mp_size* 可以指定模型并行的数量，注意到 *--mp_size* 不能超过GPU的数量。
+通过 *generate_lm_deepspeed.py* 脚本可以使用DeepSpeed在超大语言模型上进行文本生成，给定文本开头，模型根据开头续写。
 以Megatron GPT-2为例：
-单机8GPU推理示例：
+单机推理示例：
 ```
 deepspeed scripts/generate_lm_deepspeed.py --load_model_path models/megatron_gpt2.bin \
                                            --vocab_path models/google_zh_vocab.txt \
                                            --config_path models/megatron/gpt2_8.3B_config.json \
-                                           --test_path beginning.txt  --prediction_path generated_sentence.txt \
-                                           --mp_size 8
+                                           --test_path beginning.txt  --prediction_path generated_sentence.txt
 ```
-2机每机8GPU推理示例：
+2机推理示例：
 ```
 deepspeed --hostfile=hostfile.txt scripts/generate_lm_deepspeed.py --load_model_path models/megatron_gpt2.bin \
                                                                    --vocab_path models/google_zh_vocab.txt \
                                                                    --config_path models/megatron/gpt2_8.3B_config.json \
-                                                                   --test_path beginning.txt  --prediction_path generated_sentence.txt \
-                                                                   --mp_size 16
+                                                                   --test_path beginning.txt  --prediction_path generated_sentence.txt
 ```
 
-通过 *generate_seq2seq_deepspeed.py* 脚本可以使用DeepSpeed在超大Seq2seq模型上进行文本生成，通过 *--mp_size* 可以指定模型并行的数量，注意到 *--mp_size* 不能超过GPU的数量。
-单机8GPU推理示例：
+通过 *generate_seq2seq_deepspeed.py* 脚本可以使用DeepSpeed在超大Seq2seq模型上进行文本生成。
+单机推理示例：
 ```
 deepspeed scripts/generate_seq2seq_deepspeed.py --load_model_path models/input_model.bin \
                                                 --vocab_path models/google_zh_vocab.txt \
                                                 --config_path models/encoder_decoder_config.json \
-                                                --test_path input.txt  --prediction_path output.txt \
-                                                --mp_size 8
+                                                --test_path input.txt  --prediction_path output.txt
 ```
-2机每机8GPU推理示例：
+2机推理示例：
 ```
 deepspeed --hostfile=hostfile.txt scripts/generate_seq2seq_deepspeed.py --load_model_path models/input_model.bin \
                                                                         --vocab_path models/google_zh_vocab.txt \
                                                                         --config_path models/encoder_decoder_config.json \
-                                                                        --test_path input.txt  --prediction_path output.txt \
-                                                                        --mp_size 16
+                                                                        --test_path input.txt  --prediction_path output.txt
 ```
