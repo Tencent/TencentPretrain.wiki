@@ -136,61 +136,54 @@ Then we converts the pre-trained model from DeepSpeed format to PyTorch format:
  ```
 
 ## Inference
-*run_classifier_deepspeed_infer.py* is used to do inference on gigantic models with DeepSpeed. *--mp_size* specifies the the number of used GPUs for model parallel.
+*run_classifier_deepspeed_infer.py* is used to do inference on gigantic models with DeepSpeed.
 
 The example of using DeepSpeed for Megatron BERT:
 The example of doing inference on a single machine with 8 GPUs:
 ```
-deepspeed finetune/run_classifier_deepspeed_infer.py --load_model_path models/classifier_model/megatron_bert_classifier.bin \
+deepspeed inference/run_classifier_deepspeed_infer.py --load_model_path models/classifier_model/megatron_bert_classifier.bin \
                                                      --vocab_path models/google_zh_vocab.txt \
                                                      --config_path models/megatron/bert_3.9B_config.json \
                                                      --test_path datasets/chnsenticorp/test_nolabel.tsv \
-                                                     --prediction_path prediction.txt --labels_num 2 \
-                                                     --mp_size 8
+                                                     --prediction_path prediction.txt --labels_num 2
 ```
 The example of do inference on two machines: each machine has 8 GPUs (16 GPUs in total):
 ```
-deepspeed --hostfile=hostfile.txt finetune/run_classifier_deepspeed_infer.py --load_model_path models/classifier_model/megatron_bert_classifier.bin \
+deepspeed --hostfile=hostfile.txt inference/run_classifier_deepspeed_infer.py --load_model_path models/classifier_model/megatron_bert_classifier.bin \
                                                                              --vocab_path models/google_zh_vocab.txt \
                                                                              --config_path models/megatron/bert_3.9B_config.json \
                                                                              --test_path datasets/chnsenticorp/test_nolabel.tsv \
-                                                                             --prediction_path prediction.txt  --labels_num 2 \
-                                                                             --mp_size 16
+                                                                             --prediction_path prediction.txt  --labels_num 2
 ```
 ## Text generation
-*generate_lm_deepspeed.py* is used to generate text with gigantic language models. The model generates the text according to the beginning. *--mp_size* specifies the the number of used GPUs for model parallel.
-The example of using DeepSpeed for Megatron GPT-2:
-The example of generating text on a single machine with 8 GPUs:
+*generate_lm_deepspeed.py* is used to generate text with gigantic language models. The model generates the text according to the beginning.
+The example of using DeepSpeed for Megatron GPT-2 on a single machine:
 ```
 deepspeed scripts/generate_lm_deepspeed.py --load_model_path models/megatron_gpt2.bin \
                                            --vocab_path models/google_zh_vocab.txt \
                                            --config_path models/megatron/gpt2_8.3B_config.json \
-                                           --test_path beginning.txt  --prediction_path generated_sentence.txt \
-                                           --mp_size 8
+                                           --test_path beginning.txt  --prediction_path generated_sentence.txt
 ```
-The example of doing inference on two machines: each machine has 8 GPUs (16 GPUs in total):
+The example of doing inference on two machines:
 ```
 deepspeed --hostfile=hostfile.txt scripts/generate_lm_deepspeed.py --load_model_path models/megatron_gpt2.bin \
                                                                    --vocab_path models/google_zh_vocab.txt \
                                                                    --config_path models/megatron/gpt2_8.3B_config.json \
-                                                                   --test_path beginning.txt  --prediction_path generated_sentence.txt \
-                                                                   --mp_size 16
+                                                                   --test_path beginning.txt  --prediction_path generated_sentence.txt
 ```
 
 *generate_seq2seq_deepspeed.py* is used to generate text with gigantic seq2seq models.
-The example of generating text on a single machine with 8 GPUs:
+The example of generating text on a single machine:
 ```
 deepspeed scripts/generate_seq2seq_deepspeed.py --load_model_path models/input_model.bin \
                                                 --vocab_path models/google_zh_vocab.txt \
                                                 --config_path models/encoder_decoder_config.json \
-                                                --test_path input.txt --prediction_path output.txt \
-                                                --mp_size 8
+                                                --test_path input.txt --prediction_path output.txt
 ```
-The example of generating text on two machines: each machine has 8 GPUs (16 GPUs in total):
+The example of generating text on two machines:
 ```
 deepspeed --hostfile=hostfile.txt scripts/generate_seq2seq_deepspeed.py --load_model_path models/input_model.bin \
                                                                         --vocab_path models/google_zh_vocab.txt \
                                                                         --config_path models/encoder_decoder_config.json \
-                                                                        --test_path input.txt  --prediction_path output.txt \
-                                                                        --mp_size 16
+                                                                        --test_path input.txt  --prediction_path output.txt
 ```
