@@ -288,7 +288,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_mode
                                                                --folds_num 5 --learning_rate 1e-5 --epochs_num 3 --batch_size 32 --seed 11
 ```
 The results are 81.3/68.4 (Accuracy/Marco F1), which are very competitive compared with other open-source pre-trained models. The corpus used by the above pre-trained model is highly similar with SMP2020-EWECT, a Weibo review dataset. <br>
-Sometimes large model does not converge. We need to try different random seeds by specifying *--seed*. 
+Sometimes large model does not converge. We need to try different random seeds by specifying *--seed*.
 
 <br>
 
