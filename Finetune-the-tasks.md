@@ -168,6 +168,23 @@ python3 finetune/run_classifier_mt.py --pretrained_model_path models/google_zh_m
 ```
 *--dataset_path_list* specifies folder path list of different tasks. Each folder should contains train set *train.tsv* and development set *dev.tsv* .
 
+The example of doing inference on above multi-task classifier:
+```
+python3 inference/run_classifier_mt_infer.py --load_model_path models/finetuned_model.bin --vocab_path models/google_zh_vocab.txt \
+                                             --config_path models/bert/base_config.json \
+                                             --test_path datasets/book_review/test_nolabel.tsv \
+                                             --prediction_path datasets/book_review/prediction.tsv \
+                                             --labels_num_list 2 2 \
+                                             --batch_size 64 --output_logits --output_prob
+```
+*--test_path* specifies the path of test file. <br>
+*--prediction_path* specifies the path of prediction result output file. It contains 3 columns: label, logits, and prob. The existence of the last two columns depends on *--output_logits* and *--output_prob* . The results of multiple tasks are separated by | in each column. An example of prediction result (the model containing two tasks) is as follows:
+```
+label    logits    prob
+1|0	 1.5531 2.6371|3.2732 -3.3976	  0.2527 0.7473|0.9987 0.0013
+0|0	 4.6869 -2.2779|1.9069 -2.2426	  0.9990 0.0009|0.9845 0.0155
+```
+
 TencentPretrain supports grid search for classification task:
 ```
 python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
