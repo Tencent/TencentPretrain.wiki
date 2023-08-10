@@ -170,7 +170,7 @@ python3 finetune/run_classifier_mt.py --pretrained_model_path models/google_zh_m
 
 The example of doing inference on above multi-task classifier:
 ```
-python3 inference/run_classifier_mt_infer.py --load_model_path models/finetuned_model.bin --vocab_path models/google_zh_vocab.txt \
+python3 inference/run_classifier_mt_infer.py --load_model_path models/multitask_classifier_model.bin --vocab_path models/google_zh_vocab.txt \
                                              --config_path models/bert/base_config.json \
                                              --test_path datasets/book_review/test_nolabel.tsv \
                                              --prediction_path datasets/book_review/prediction.tsv \
