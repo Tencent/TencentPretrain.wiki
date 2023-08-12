@@ -24,7 +24,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_mode
                                    --epochs_num 3 --batch_size 64 \
                                    --embedding word pos seg --encoder transformer --mask fully_visible
 ```
-One can download the LCQMC dataset in Datasets section and put it in *datasets* folder.
+One can download the LCQMC dataset in Downstream datasets section and put it in *datasets* folder.
 
 The example of using *inference/run_classifier_infer.py* to do inference:
 ```
@@ -264,14 +264,14 @@ python3 inference/run_classifier_siamese_infer.py --load_model_path models/finet
 The example of using siamese network with LSTM encoder on OCNLI dataset:
 ```
 python3 finetune/run_classifier_siamese.py --vocab_path models/google_zh_vocab.txt \
-                                           --config_path models/sbert/lstm_config.json \
+                                           --config_path models/rnn/siamese_lstm_config.json \
                                            --train_path datasets/ocnli/train_50k.tsv \
                                            --dev_path datasets/ocnli/dev.tsv \
                                            --learning_rate 1e-4 --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_siamese_infer.py --load_model_path models/finetuned_model.bin \
                                                   --vocab_path models/google_zh_vocab.txt \
-                                                  --config_path models/sbert/lstm_config.json \
+                                                  --config_path models/rnn/siamese_lstm_config.json \
                                                   --test_path datasets/ocnli/test_nolabel.tsv \
                                                   --prediction_path datasets/ocnli/prediction.tsv \
                                                   --labels_num 3
