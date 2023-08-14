@@ -221,21 +221,21 @@ In general, large model can achieve better results but lead to more resource con
 *models/bert/base_config.json* is used as configuration file in default.
 We also provide the configuration files for other pre-trained models, e.g. *models/albert/*, *models/gpt2/*, *models/t5/* .
 
-The example of doing incremental pre-training upon [BERT-large model](https://share.weiyun.com/5G90sMJ):
+The example of doing incremental pre-training upon [medium model](https://share.weiyun.com/dMmmwPdF):
 ```
 python3 pretrain.py --dataset_path dataset.pt \
                     --vocab_path models/google_zh_vocab.txt \
-                    --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
-                    --config_path models/bert/large_config.json \
+                    --pretrained_model_path models/cluecorpussmall_roberta_medium_seq512_model.bin \
+                    --config_path models/bert/medium_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --data_processor bert \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 
 
 ## Word-based pre-training model
-TencentPretrain provides word-based pre-training models. We can download [*wiki_bert_word_model.bin*](https://share.weiyun.com/5s4HVMi) and its vocabulary [*wiki_word_vocab.txt*](https://share.weiyun.com/5NWYbYn) from model zoo. <br>
+TencentPretrain supports word-based pre-training models. We download [*wiki_bert_word_model.bin*](https://share.weiyun.com/5s4HVMi) and its vocabulary [*wiki_word_vocab.txt*](https://share.weiyun.com/5NWYbYn). <br>
 The following steps show an example of doing incremental pre-training upon *wiki_bert_word_model.bin* : <br>
 Suppose that the training corpus is *corpora/book_review.txt* . First we do segmentation and obtain *book_review_seg.txt* . *book_review_seg.txt* is of MLM target format and words are separated by space. Then we build vocabulary upon the corpus:
 ```
@@ -266,7 +266,7 @@ python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 20000 --save_checkpoint_steps 10000 --report_steps 1000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm
 ```
 
 In addition, We can use SentencePiece to obtain word-based pre-training model：
@@ -285,6 +285,6 @@ python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --total_steps 20000 --save_checkpoint_steps 10000 --report_steps 1000 \
                     --learning_rate 1e-4 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm
 ```
 *--spm_model_path* specifies the path of sentencepiece model. *models/cluecorpussmall_spm.model* is the sentencepiece model trained on CLUECorpusSmall corpus.
