@@ -1,7 +1,7 @@
 以下是[CLUE命名实体识别](https://www.cluebenchmarks.com/ner.html)解决方案的简要介绍。
 
 ### CLUENER2020
-利用[*google_zh_model.bin*](https://share.weiyun.com/A1C49VPb)在CLUENER2020数据集上做微调和预测示例：
+利用[*google_zh_model.bin*](https://share.weiyun.com/FR4rPxc4)在CLUENER2020数据集上做微调和预测示例：
 ```
 python3 finetune/run_ner.py --pretrained_model_path models/google_zh_model.bin \
                             --vocab_path models/google_zh_vocab.txt \
