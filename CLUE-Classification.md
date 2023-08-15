@@ -99,7 +99,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/csl_classifie
                                           --seq_length 384 --labels_num 2
 ```
 
-### CLUEWSC2020：
+### CLUEWSC2020
 The example of fine-tuning and doing inference on CLUEWSC2020 dataset:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
