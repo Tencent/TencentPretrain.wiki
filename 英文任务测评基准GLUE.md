@@ -198,7 +198,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/wnli_classifi
 ```
 ### MNLI
 在MNLI数据集上做微调和预测示例：
-MNLI有两个验证集和测试集，分别为MNLI-m和MNLI-mm
+MNLI有两个验证集和测试集，分别为MNLI-m和MNLI-mm。
 利用English BERT-Base-uncased在MNLI-m和MNLI-mm做微调和预测示例：
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/bert_base_en_uncased_model.bin \
