@@ -79,7 +79,8 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 <br/>
 
 ## Audio dataset
+The dataset is a 10h subset of LibriSpeech/train-clean-100. The original dataset can be downloaded [here](https://www.openslr.org/12).
 
 | Dataset | Link |
 | :----: | :----: |
-| LibriSpeech | https://share.weiyun.com/fa81nHDM |
+| LibriSpeech_10 | https://share.weiyun.com/fa81nHDM |
