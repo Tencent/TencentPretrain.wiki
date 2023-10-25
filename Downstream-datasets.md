@@ -75,3 +75,11 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 | :----: | :----: |
 | CIFAR10 | https://share.weiyun.com/s4oS4HWN |
 | CIFAR100 | https://share.weiyun.com/7UJfHbib |
+
+<br/>
+
+## Audio dataset
+
+| Dataset | Link |
+| :----: | :----: |
+| LibriSpeech | https://share.weiyun.com/fa81nHDM |
