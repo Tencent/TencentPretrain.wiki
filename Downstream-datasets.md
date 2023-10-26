@@ -83,4 +83,4 @@ The dataset is a 10h subset of LibriSpeech/train-clean-100. The original dataset
 
 | Dataset | Link |
 | :----: | :----: |
-| LibriSpeech_10 | https://share.weiyun.com/nM3x2SMz |
+| LibriSpeech_10h | https://share.weiyun.com/QRTYgFEK |
