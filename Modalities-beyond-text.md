@@ -92,7 +92,7 @@ python3 inference/run_speech2text_infer.py --load_model_path models/finetuned_mo
                                            --beam_width 5
 
 ```
-When inferring a S2T model downloaded from Huggingface, we need to change *"cls_token": "<s>"* into *"cls_token": "</s>"* in *models/special_tokens_map.json* . 
+When inferring a S2T model downloaded from Huggingface, we need to change *"cls\_token": "\<s\>"* into *"cls\_token": "<\/s>"* in *models/special_tokens_map.json* . 
 ```
 python3 scripts/convert_s2t_from_huggingface_to_tencentpretrain.py --input_model_path s2t_huggingface_model.bin \
                                                                    --output_model_path s2t_tencentpretrain_model.bin
