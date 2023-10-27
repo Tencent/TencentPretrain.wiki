@@ -530,39 +530,3 @@ To use character-based tokenizer, one can use *--vocab_path models/google_zh_voc
 *models/google_zh_vocab.txt* can be used since it is based on character for Chinese.
 
 More details can be found in [Tokenization and vocabulary](https://github.com/Tencent/TencentPretrain/wiki/Tokenization-and-vocabulary).
-
-<br>
-
-## Pre-training models of different modalities
-In addition to text, TencentPretrain supports vision, audio, and cross-modal pre-training models. The example of pre-training ViT model on [CIFAR10](https://share.weiyun.com/s4oS4HWN) dataset:
-```
-python3 preprocess.py --corpus_path datasets/cifar10/train.tsv --tokenizer virtual \
-                      --dataset_path dataset.pt --processes_num 8 --data_processor vit
-
-python3 pretrain.py --dataset_path dataset.pt --tokenizer virtual \
-                    --pretrained_model_path models/vit_base_patch16_224_model.bin \
-                    --config_path models/vit/base-16-224_config.json \
-                    --output_model_path models/cifar10_vit_base_model.bin \
-                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
-                    --total_steps 2000 --save_checkpoint_steps 1000 --batch_size 32 \
-                    --labels_num 10
-```
-*vit_base_patch16_224_model.bin* can be found in Model Zoo section. *--tokenizer virtual* is specified since image does not need a tokenizer to tokenize the text. 
-The example of fune-tuning and doing inference on CIFAR10 dataset:
-```
-python3 finetune/run_image_classifier.py --pretrained_model_path models/vit_base_patch16_224_model.bin \
-                                         --tokenizer virtual \
-                                         --config_path models/vit/base-16-224_config.json \
-                                         --train_path datasets/cifar10/train.tsv \
-                                         --dev_path datasets/cifar10/test.tsv \
-                                         --output_model_path models/image_classifier_model.bin \
-                                         --epochs_num 3 --batch_size 64
-
-python3 inference/run_image_classifier_infer.py --load_model_path models/image_classifier_model.bin \
-                                                --tokenizer virtual \
-                                                --config_path models/vit/base-16-224_config.json \
-                                                --test_path datasets/cifar10/test.tsv \
-                                                --prediction_path datasets/cifar10/prediction.tsv \
-                                                --labels_num 10
-```
-CIFAR10 dataset has 10 labels (*--labels_num 10*).
