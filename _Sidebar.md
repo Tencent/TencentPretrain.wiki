@@ -11,8 +11,9 @@
     + [Pretraining model examples](https://github.com/Tencent/TencentPretrain/wiki/Pretraining-model-examples)
     + [Finetune the tasks](https://github.com/Tencent/TencentPretrain/wiki/Finetune-the-tasks)
     + [Tokenization and vocabulary](https://github.com/Tencent/TencentPretrain/wiki/Tokenization-and-vocabulary)
+    + [Modalities beyond text](https://github.com/Tencent/TencentPretrain/wiki/Modalities-beyond-text)
+    + [Large model support](https://github.com/Tencent/TencentPretrain/wiki/Large-model-support)
     + [Scripts](https://github.com/Tencent/TencentPretrain/wiki/Scripts)
-    + [DeepSpeed support](https://github.com/Tencent/TencentPretrain/wiki/DeepSpeed-support)
   - [Competition solutions](https://github.com/Tencent/TencentPretrain/wiki/Competition-solutions)
     + CLUE
       - [Classification](https://github.com/Tencent/TencentPretrain/wiki/CLUE-Classification)
@@ -37,8 +38,9 @@
     + [预训练模型使用示例](https://github.com/Tencent/TencentPretrain/wiki/预训练模型使用示例)
     + [下游任务微调](https://github.com/Tencent/TencentPretrain/wiki/下游任务微调)
     + [分词和词典](https://github.com/Tencent/TencentPretrain/wiki/分词和词典)
+    + [文本之外的模态](https://github.com/Tencent/TencentPretrain/wiki/文本之外的模态)
+    + [大模型支持](https://github.com/Tencent/TencentPretrain/wiki/大模型支持)
     + [功能脚本](https://github.com/Tencent/TencentPretrain/wiki/功能脚本)
-    + [DeepSpeed支持](https://github.com/Tencent/TencentPretrain/wiki/DeepSpeed支持)
   - [竞赛解决方案](https://github.com/Tencent/TencentPretrain/wiki/竞赛解决方案)
     + 中文任务测评基准CLUE
       - [分类](https://github.com/Tencent/TencentPretrain/wiki/CLUE分类)
